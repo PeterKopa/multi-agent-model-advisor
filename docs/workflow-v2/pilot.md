@@ -4,12 +4,12 @@
 
 The pilot was **not run**. Per issue #38: "If a necessary capability or human review is unavailable, report the pilot as incomplete rather than declaring success", and "do not count synthetic all-green fixtures or agent attestations as actual completion." This section therefore reports the design and the honest reasons for incompleteness; it does not claim a demonstrated end-to-end workflow.
 
-**What is actually available in this session:** a single authoring agent, the local repository, the GitHub CLI (read access to issues/PRs and the Superpowers release metadata) and `opencode v2.4.1` on the machine. No Superpowers plugin is installed — **by decision, not as a temporary limitation**; the pilot uses the adapted, project-local [skills/](skills/) (see [skills/README.md](skills/README.md)).
+**What is actually available in this session:** a single authoring agent, the local repository, the GitHub CLI (read access to issues/PRs and release metadata; write access limited to pushing this repository's feature branch) and `opencode v2.4.1` on the machine. No Superpowers plugin is installed — **by decision, not as a temporary limitation**; the pilot uses the adapted, project-local [skills/](skills/) (see [skills/README.md](skills/README.md)).
 
 **What is unavailable, and why it matters:**
 
 - Independent Reviewer and Tester **in separate agent contexts**, operated by an Orchestrator under the proposed permission matrix. A single session cannot supply independent verification; a self-review would be exactly the "self-review / self-attestation" the issue prohibits.
-- A **published PR** with inspected CI on its exact base/head in the designated test repository. Creating one would be an external write requiring human authorization and is a #35 concern; none was made.
+- A **published PR** with inspected CI on its exact base/head in the designated **test repository**, operated through the seven-role workflow. Creating one would be an external write requiring human authorization and is a #35 concern; none was made. A PR that merely publishes this evaluation deliverable is PR preparation for #38, **not** the pilot described here — the pilot still requires the seven roles, inspected CI and a named-human review.
 - An **actual human code review and human merge/handover decision**. No human review exists in this session, and an agent cannot substitute for it or fabricate it.
 - **Runtime permission verification** (allowed versus technically denied operations) on the installed OpenCode version.
 

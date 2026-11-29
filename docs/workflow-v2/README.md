@@ -14,18 +14,34 @@ These documents are the evaluation and a **proposed** minimal target workflow. T
 
 Three kinds of statement are kept distinct throughout:
 
-- **Observed / verified here** — read directly from GitHub or the local machine on 2026-11-29: OpenCode `v2.4.1`; PR #32's state and file inventory; the F-01–F-24 review comments; the Superpowers `v7.0.2` release, MIT `LICENSE`, `.opencode/INSTALL.md` and OpenCode docs. Each is cited where used.
+- **Observed / verified here** — read directly from GitHub or the local machine on 2026-11-29: OpenCode `v2.4.1`; PR #32's file inventory and review record (captured while it was still open); the F-01–F-24 review comments; the Superpowers `v7.0.2` release, MIT `LICENSE`, `.opencode/INSTALL.md` and OpenCode docs; the owner's later closures and the absence of branch protection on `main`. Each is cited where used.
 - **Upstream-documented, not observed here** — behaviour Superpowers documents for its plugin (install, skill discovery, subagent mapping), cited only to document the **rejected** option. The plugin is deliberately **not** installed; no Superpowers skill was run. Selected methods were adapted into [skills/](skills/) instead, with MIT attribution and a pinned source version.
-- **Proposed / unresolved** — the v2 design, its permissions, its gates and all owner decisions. These are instruction-level proposals, not demonstrated enforcement.
+- **Proposed / unresolved** — the v2 design, its permissions, its gates and the owner's approval of this proposal. These are instruction-level proposals, not demonstrated enforcement. The owner has since closed PR #32 / #33 / #34 / #36 / #37 (see the status note below); no approval of this proposal was recorded.
 
 The practical pilot (AC-06) has **not been run**; see [pilot.md](pilot.md). Per the issue, an unavailable human review or capability makes the pilot incomplete rather than successful, and synthetic all-green fixtures or agent attestations are not counted as completion.
 
 ## Scope boundaries
 
-- PR #32, #30 and #33–#37 are unchanged and left open. PR #32 is preserved as a historical reference pending an owner decision; it was not merged, closed, reset or overwritten.
-- No issue or PR was closed, no branch protection changed, no model/provider or personal configuration edited, no plugin installed (by decision, not as a temporary limitation), no live inference run, no merge performed.
+- **By this work:** no issue or PR was closed, no branch protection changed, no model/provider or personal configuration edited, no plugin installed (by decision, not as a temporary limitation), no live inference run, no merge performed.
+- #30 and #35 remain open. PR #32 was closed **unmerged** by the owner and is preserved as a historical reference; #33/#34/#36/#37 were closed `not_planned` by the owner.
 - No bespoke validator, schema, ledger or state store is added. Only native GitHub evidence and concise records are proposed.
 - The seven roles are the initial target stated in #38 and are unchanged. They are invoked according to task needs, not as a mandatory seven-agent sequence.
+
+## Owner actions observed after authoring (2026-11-29)
+
+The evaluation below describes the repository as it was when written. Later the same day the owner (PeterKopa) acted on the old workflow line. These are **observed GitHub facts, not actions of this evaluation**:
+
+| Item | Observed state | Timestamp (UTC) |
+| --- | --- | --- |
+| PR #32 | closed, **not merged** (`merged=false`, head `7d2f374`), no state reason, no closing comment | 2026-11-29T22:35:33Z |
+| #37 | closed `not_planned`, no closing comment | 2026-11-29T22:39:19Z |
+| #33 | closed `not_planned` | 2026-11-29T22:39:42Z |
+| #34 | closed `not_planned` | 2026-11-29T22:39:54Z |
+| #36 | closed `not_planned` | 2026-11-29T22:40:14Z |
+| #30, #35, #38 | still open | — |
+| `main` | head `532594b`; **no branch protection** configured (API 404) | 2026-11-29 |
+
+No rationale or approval comment was recorded for any closure. **These closures are not interpreted here as approval of this proposal**: AC-07 owner approval, the independent human review and the human merge decision remain outstanding. Present-tense statements elsewhere in these documents describe the state at authoring time and are superseded by this note only where they conflict.
 
 ## Contents
 
@@ -50,6 +66,6 @@ The practical pilot (AC-06) has **not been run**; see [pilot.md](pilot.md). Per 
 | AC-04 | Proposed and analysed in `governance-and-evidence.md`; effective permissions **not verified** here. |
 | AC-05 | Proposed in `governance-and-evidence.md`; no bespoke validator. |
 | AC-06 | **Incomplete by design** — pilot not run; human review unavailable in this session. See `pilot.md`. |
-| AC-07 | Comparison and recommendation delivered as a proposal; **owner approval outstanding**, no scope change, closure or migration performed. |
+| AC-07 | Comparison and recommendation delivered as a proposal; **owner approval outstanding**, no scope change, closure or migration performed **by this work**. The owner's own closures are recorded above. |
 
 No acceptance criterion is claimed satisfied by evidence of an executed workflow. "Independently reviewed" is **not** claimed for this deliverable: it is a single-agent authoring pass, and independent Reviewer/Tester and human review belong to the pilot and PR process described in `pilot.md` and `decision.md`.

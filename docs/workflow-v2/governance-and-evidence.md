@@ -1,6 +1,6 @@
 # AC-04 / AC-05 — Governance, permissions, privacy, evidence and gates
 
-Everything in this file is a **proposal**, except the observed facts about the installed OpenCode version and PR #32. Effective permissions were not tested on this machine; instruction-only limits are labelled as such.
+Everything in this file is a **proposal**, except the observed facts about the installed OpenCode version, PR #32 and the repository's branch-protection state. Effective permissions were not tested on this machine; instruction-only limits are labelled as such.
 
 ## Human authority (AC-04)
 
@@ -23,7 +23,7 @@ Proposed effective tool permissions per role, across the applicable write/patch,
 | Tester | **none** | test execution in isolated scratch | none (reads CI) | denied | denied |
 | Git Manager | none (Git objects only) | `git` within an allowlist | branch/commit/push/PR creation | denied | **denied** |
 
-Boundaries to be verified separately from instructions: that denied operations are technically refused (not merely voluntarily declined), that allowed operations work, that no agent can push or merge to the protected default branch, and that skill guidance cannot override permissions. Branch protection is human-owned and was **not** changed here. Instruction-only limits are explicitly labelled: the matrix is a prompt/config proposal until a runtime check demonstrates it.
+Boundaries to be verified separately from instructions: that denied operations are technically refused (not merely voluntarily declined), that allowed operations work, that no agent can push or merge to the default branch, and that skill guidance cannot override permissions. Branch protection is human-owned and was **not** changed here; `main` currently has **no branch protection** configured (GitHub API 404, observed 2026-11-29), so none of the default-branch-write denials above are mechanically enforced today. Instruction-only limits are explicitly labelled: the matrix is a prompt/config proposal until a runtime check demonstrates it.
 
 ## Privacy and configuration (AC-04)
 
@@ -88,5 +88,6 @@ Stated explicitly, because the first attempt's record was weakened by over-claim
 ## Open items
 
 - Verify effective permissions on the installed `opencode v2.4.1` (pilot / #35), including allowed and denied operations separately from voluntary refusals.
-- Obtain the owner's decision on scope, on #30/PR #32 disposition and on any production migration (AC-07).
+- Enable branch protection on `main` (owner-approved change); until then the no-direct-write / no-agent-merge boundary is instruction-only.
+- The owner has already decided the disposition of PR #32 / #33 / #34 / #36 / #37 (closed 2026-11-29). The outstanding owner decision is on **this proposal**, on #30 / #35, and on any production migration (AC-07).
 - Run the practical pilot with a real PR, inspected CI and an actual human review (AC-06).
