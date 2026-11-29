@@ -33,8 +33,8 @@ Related but out of scope for this evaluation: #33 (bounded recovery), #34 (evide
 | Independent evidence | Observed GitHub/CI/PR evidence is separated from contributor reports and unknowns; agent-generated comments are distinguished from human review. |
 | Avoid complexity feedback | Each defect is corrected at its cause once; no new rule, ledger entry or plan revision is added per defect. |
 | Keep governance achievable | `pr_ready` (a PR can be published) is separated from `merge_ready` (a PR may be merged), with no circular dependency. |
-| Respect configuration and privacy | No plugin install, no model/provider override, no personal configuration edit, no silent fallback. |
-| Control scope | This directory is 14 files / 838 lines; #33–#36 obligations are deferred explicitly rather than duplicated. |
+| Respect configuration and privacy | **No plugin install, by decision** — selected Superpowers methods are adapted into versioned in-repo skills instead. No model/provider override, no personal configuration edit, no silent fallback. |
+| Control scope | This directory is 23 files / 1,163 lines (including 7 adapted skills); #33–#36 obligations are deferred explicitly rather than duplicated. |
 
 ## Reuse / Adapt / Build / Drop assessment
 
@@ -51,10 +51,11 @@ Retained unchanged: the seven role responsibilities from #38; human authority ov
 | Hand-maintained 961-line ledger and structural coverage tables | The GitHub issue/PR is the authoritative inventory; coverage is recorded once in the PR description, with stable criterion IDs. |
 | Plan-section SHA bookkeeping and a frozen reviewed artifact | One versioned plan document in the PR; material changes are recorded in the PR and trigger affected independent review. |
 | `release_ready`, `ci`/`all` modes, a separate live release record | Two PR-scoped gates, `pr_ready` and `merge_ready`; software release is out of scope (F-01). |
+| Superpowers `v7.0.2` skills (installed via the git-backed plugin) | **Take the content, not the plugin:** seven concise, adapted, versioned files in [skills/](skills/) with MIT attribution, covering the seven areas named in #38. Conflicting assumptions (explicit model selection, local merge, "rulings", plan-scoped review) are removed — see [superpowers-evaluation.md](superpowers-evaluation.md). |
 
 ### Build — the minimal new artifacts
 
-Only: this evaluation directory, the seven concise proposed role prompts, one shared delegation/report format, and one proposed permission/evidence matrix. No scheduler, service, schema, state store, CLI or validator. A bespoke check would need a demonstrated need first; none is demonstrated here.
+Only: this evaluation directory, seven concise proposed role prompts, seven concise adapted skill files, one shared delegation/report format, and one proposed permission/evidence matrix. No **installed** plugin, no scheduler, service, schema, state store, CLI or validator. A bespoke check would need a demonstrated need first; none is demonstrated here.
 
 ### Drop — explicit proposed scope reductions
 
@@ -67,7 +68,7 @@ These are **proposals**, listed so that no requirement is silently discarded. Th
 - `opencode.jsonc`'s per-command push allowlist matrices and mutation-tested deny samples.
 - Fixed numerical quotas (role count, AC count, file/test/rule/ADR counts, readiness-formula size) as quality proxies — a #38 non-goal.
 
-This is a reduction from 76 reviewed paths and +13,604 lines to 14 documentation files (838 lines). It is not a claim that #30's requirements were wrong; it is a claim that their first *implementation* carried assurance machinery disproportionate to the outcome.
+This is a reduction from 76 reviewed paths and +13,604 lines to 23 documentation files (1,163 lines), including seven adapted skills. It is not a claim that #30's requirements were wrong; it is a claim that their first *implementation* carried assurance machinery disproportionate to the outcome.
 
 ### Defer — explicitly, not omitted
 

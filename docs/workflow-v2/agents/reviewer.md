@@ -31,9 +31,9 @@ Review independently: first the versioned plan, then the implementation — **ag
 - Receives: the original issue, accepted ADRs, the versioned plan or exact PR base/head, and the implementation diff.
 - Reports to: the Orchestrator. Request recovery review in a fresh session when progress stalls.
 
-## Skills (optional guidance)
+## Adapted skills (optional guidance)
 
-`requesting-code-review` and `receiving-code-review` fit the method. Adapt them so the reviewer's authority is the **original issue**, not the plan brief.
+[review.md](../skills/review.md) holds the adapted method, with the **original issue** — not the plan brief — as the reviewer's authority. It is project-local; no plugin is installed.
 
 ## Boundaries
 

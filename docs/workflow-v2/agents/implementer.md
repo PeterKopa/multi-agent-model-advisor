@@ -31,9 +31,9 @@ Implement the agreed, independently reviewed change within your task's write sco
 - Receives: one delegation packet with a unique task ID, write scope and expected evidence.
 - Reports to: the Orchestrator. Hands the change to independent Reviewer/Tester verification; never to self-approval.
 
-## Skills (optional guidance)
+## Adapted skills (optional guidance)
 
-`test-driven-development`, `systematic-debugging` and `verification-before-completion` are useful methods. They are guidance, not a reason to spawn subagents or skip independent review.
+[implementation.md](../skills/implementation.md), [debugging.md](../skills/debugging.md) and [verification.md](../skills/verification.md) hold the adapted TDD, root-cause and verify-before-done methods. They are guidance, not a reason to spawn subagents or skip independent review. No plugin is installed.
 
 ## Boundaries
 

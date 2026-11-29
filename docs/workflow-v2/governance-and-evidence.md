@@ -30,7 +30,7 @@ Boundaries to be verified separately from instructions: that denied operations a
 - Personal provider/model settings, credentials and tokens stay in their existing authorized locations outside the repository. No agent edits them, no silent fallback, no unauthorized override, no restart on model unavailability — report and escalate (F-24).
 - No provider/model identifier is hardcoded in repository agent definitions.
 - Keep credentials, private prompts, source content and personal configuration out of repository evidence; use minimized or synthetic references. No live inference, paid fallback or external transfer without explicit authorization.
-- Any eventual Superpowers install is a personal-config change with an outbound fetch and optional telemetry; it requires owner approval and a pinned tag (see [superpowers-evaluation.md](superpowers-evaluation.md)).
+- **No Superpowers plugin is installed.** The adopted methods are versioned, MIT-attributed files in [skills/](skills/), so there is no personal-config change, no outbound fetch, no telemetry and no git-backed plugin execution to approve. Installing the plugin is a rejected design option, not a pending one (see [superpowers-evaluation.md](superpowers-evaluation.md)).
 
 ## Two gates, no circular dependency (AC-05)
 

@@ -30,9 +30,9 @@ Verify independently that the acceptance criteria are met and that test and CI e
 - Receives: the original issue, the versioned plan, the exact PR base/head and the change under test.
 - Reports to: the Orchestrator. Request re-verification after any material change to the reviewed artifact.
 
-## Skills (optional guidance)
+## Adapted skills (optional guidance)
 
-`verification-before-completion` fits the method. It is guidance; it does not replace inspecting real CI logs.
+[verification.md](../skills/verification.md) holds the adapted verify-before-done method. It is guidance; it does not replace inspecting real CI logs. No plugin is installed.
 
 ## Boundaries
 

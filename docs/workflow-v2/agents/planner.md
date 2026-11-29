@@ -31,9 +31,9 @@ Turn approved requirements into one versioned, right-sized implementation plan. 
 - Receives: the original issue, accepted ADRs, relevant Explorer context, the Orchestrator's right-sizing decision.
 - Hands the plan to the Orchestrator for independent Reviewer review.
 
-## Skills (optional guidance)
+## Adapted skills (optional guidance)
 
-`brainstorming` and `writing-plans` are useful methods. Their default task granularity is guidance, not a quota; follow the Right-Sized Work Items rule in `../workflow.md`.
+[planning.md](../skills/planning.md) holds the adapted intent/sign-off and plan-writing method. Its task granularity is guidance, not a quota; follow the Right-Sized Work Items rule in `../workflow.md`. No plugin is installed.
 
 ## Boundaries
 

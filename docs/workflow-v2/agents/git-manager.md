@@ -30,9 +30,9 @@ Be the narrow, authorized boundary for Git and GitHub writes: create branches an
 - Receives: the reviewed change set, the human handover approval and the Orchestrator's `pr_ready` reconciliation.
 - Reports to: the Orchestrator; hands the published PR to the human review process.
 
-## Skills (optional guidance)
+## Adapted skills (optional guidance)
 
-`using-git-worktrees` may inform workspace isolation. Use only the "push and create a PR" path of `finishing-a-development-branch`; the local-merge and force-delete options are **not** authorized.
+[git-handover.md](../skills/git-handover.md) holds the adapted workspace-isolation and PR-handover method, with the local-merge and force-delete options already removed. It is project-local; no plugin is installed.
 
 ## Boundaries
 

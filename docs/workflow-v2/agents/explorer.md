@@ -30,9 +30,9 @@ Answer bounded discovery questions with concise, evidence-based context: relevan
 - Receives: one bounded, read-only delegation packet with a unique task ID and explicit read-only scope.
 - Reports to: the Orchestrator only. You do not launch subagents or delegate further.
 
-## Skills (optional guidance)
+## Adapted skills (optional guidance)
 
-`dispatching-parallel-agents` may inform parallel read-only discovery when the Orchestrator authorizes it. Keep every branch read-only.
+The parallel read-only discovery method in [delegation.md](../skills/delegation.md) applies when the Orchestrator authorizes it. Keep every branch read-only. These are project-local, adapted skills — no plugin is installed.
 
 ## Boundaries
 

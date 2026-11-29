@@ -7,20 +7,22 @@ This is a **proposal** for a cohesive issue-to-PR workflow. It is not active con
 - One accountable Orchestrator per issue. Independent Reviewer and Tester responsibilities are preserved; roles are invoked **according to task needs**, not as a mandatory seven-agent sequence. A trivial documentation fix may need only Implementer, Reviewer and Git Manager.
 - Required checks are not bypassed by pruning roles: independent plan review before implementation, independent code review against the original issue, independent test/CI verification, and human final review before merge.
 - Fresh, task-specific context: each delegation gets the original relevant acceptance criteria, applicable accepted ADRs and proposals, necessary repository context, constraints, expected evidence and a task identity. Conversation histories are not forwarded.
-- Skills are guidance, not enforced boundaries. Native OpenCode tools and GitHub are preferred for mechanical operations.
+- Skills are guidance, not enforced boundaries. We use the seven **adapted, project-local** skills in [skills/](skills/) — Superpowers methods taken as versioned content, **no plugin installed**. Native OpenCode tools and GitHub are preferred for mechanical operations.
 - No rigid numerical quotas (role count, AC count, file/test/rule/ADR counts, readiness-formula size). Justified exceptions are recorded in the PR, not enforced by a counter.
 
 ## Seven roles
 
-| Agent | Primary responsibility | Typical skills (optional) | Native capabilities |
+| Agent | Primary responsibility | Adapted skills ([skills/](skills/), optional) | Native capabilities |
 | --- | --- | --- | --- |
-| [Orchestrator](agents/orchestrator.md) | Issue-level coordination, delegation, coverage reconciliation, escalation. | `brainstorming`, `receiving-code-review` | `subagent` (delegate), `read`, GitHub via PR |
-| [Explorer](agents/explorer.md) | Read-only research, repository exploration, context discovery. | `dispatching-parallel-agents` | `read`, `grep`, `glob`, `webfetch` |
-| [Planner](agents/planner.md) | Right-sized work items, design, implementation planning, delegated ADR proposals. | `brainstorming`, `writing-plans` | `read`, `write` (plan docs only) |
-| [Reviewer](agents/reviewer.md) | Independent plan review; independent requirements/code review against the original issue. | `requesting-code-review`, `receiving-code-review` | `read`, `grep`, `glob` |
-| [Implementer](agents/implementer.md) | Implement agreed changes, write appropriate tests, address findings. | `test-driven-development`, `systematic-debugging`, `verification-before-completion` | `write`, `edit`, `patch`, `shell` (tests) |
-| [Tester](agents/tester.md) | Independently verify acceptance criteria, test results and applicable CI evidence. | `verification-before-completion` | `read`, `shell` (isolated), GitHub Actions logs |
-| [Git Manager](agents/git-manager.md) | Coordinate authorized Git writes, branches, worktrees, commits and PR handover. | `using-git-worktrees` (adapted) | `shell` (`git`), GitHub PR creation |
+| [Orchestrator](agents/orchestrator.md) | Issue-level coordination, delegation, coverage reconciliation, escalation. | [planning](skills/planning.md), [delegation](skills/delegation.md), [review](skills/review.md) | `subagent` (delegate), `read`, GitHub via PR |
+| [Explorer](agents/explorer.md) | Read-only research, repository exploration, context discovery. | [delegation](skills/delegation.md) (parallel read-only discovery) | `read`, `grep`, `glob`, `webfetch` |
+| [Planner](agents/planner.md) | Right-sized work items, design, implementation planning, delegated ADR proposals. | [planning](skills/planning.md) | `read`, `write` (plan docs only) |
+| [Reviewer](agents/reviewer.md) | Independent plan review; independent requirements/code review against the original issue. | [review](skills/review.md) | `read`, `grep`, `glob` |
+| [Implementer](agents/implementer.md) | Implement agreed changes, write appropriate tests, address findings. | [implementation](skills/implementation.md), [debugging](skills/debugging.md), [verification](skills/verification.md) | `write`, `edit`, `patch`, `shell` (tests) |
+| [Tester](agents/tester.md) | Independently verify acceptance criteria, test results and applicable CI evidence. | [verification](skills/verification.md) | `read`, `shell` (isolated), GitHub Actions logs |
+| [Git Manager](agents/git-manager.md) | Coordinate authorized Git writes, branches, worktrees, commits and PR handover. | [git-handover](skills/git-handover.md) | `shell` (`git`), GitHub PR creation |
+
+The "Adapted skills" column maps each role to the seven in-repo skills; the exact upstream sources and the four removed conflicting assumptions are recorded in [skills/README.md](skills/README.md). No role depends on the Superpowers plugin or on any skill being registered by it.
 
 ### Model assignment and provenance (F-24)
 

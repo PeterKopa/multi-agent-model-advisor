@@ -34,9 +34,9 @@ You are accountable for one issue from intake to PR handover. Read the issue and
 - Delegates to: Explorer, Planner, Implementer, Reviewer, Tester, Git Manager.
 - Produces: delegation packets, the coverage record in the PR, `pr_ready` / `merge_ready` reconciliation and escalation notes.
 
-## Skills (optional guidance)
+## Adapted skills (optional guidance)
 
-`brainstorming` for intake, `receiving-code-review` for consolidating feedback. Skills are guidance; they do not override these boundaries or operator configuration.
+[planning](../skills/planning.md) for intake, [delegation](../skills/delegation.md) for dispatch, [review](../skills/review.md) for consolidating feedback. These are the project-local, adapted skills in [skills/](../skills/) — **no Superpowers plugin is installed**. Skills are guidance; they do not override these boundaries or operator configuration.
 
 ## Boundaries
 

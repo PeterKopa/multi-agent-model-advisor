@@ -4,7 +4,7 @@
 
 The pilot was **not run**. Per issue #38: "If a necessary capability or human review is unavailable, report the pilot as incomplete rather than declaring success", and "do not count synthetic all-green fixtures or agent attestations as actual completion." This section therefore reports the design and the honest reasons for incompleteness; it does not claim a demonstrated end-to-end workflow.
 
-**What is actually available in this session:** a single authoring agent, the local repository, the GitHub CLI (read access to issues/PRs and the Superpowers release metadata) and `opencode v2.4.1` on the machine. No Superpowers plugin was installed (that would change personal configuration, which #38 forbids).
+**What is actually available in this session:** a single authoring agent, the local repository, the GitHub CLI (read access to issues/PRs and the Superpowers release metadata) and `opencode v2.4.1` on the machine. No Superpowers plugin is installed — **by decision, not as a temporary limitation**; the pilot uses the adapted, project-local [skills/](skills/) (see [skills/README.md](skills/README.md)).
 
 **What is unavailable, and why it matters:**
 
