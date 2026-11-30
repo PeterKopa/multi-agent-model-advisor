@@ -1,6 +1,6 @@
 # Third-party notice — Superpowers
 
-The seven skill files in this directory are concise adaptations of working methods from [obra/superpowers](https://github.com/obra/superpowers), release `v7.0.2` (commit `22f0b463e7a5e579904dd6211a520321035526f7`, 2026-11-03), evaluated on 2026-11-29. They are not verbatim copies. No Superpowers plugin, JavaScript, binary or configuration file is vendored into this repository.
+The seven skill files in this directory are concise adaptations of working methods from [obra/superpowers](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7), release `v7.0.2`, pinned to the immutable commit `22f0b463e7a5e579904dd6211a520321035526f7` (2026-11-03), evaluated on 2026-11-29. They are not verbatim copies. No Superpowers plugin, JavaScript, binary or configuration file is vendored into this repository.
 
 Superpowers is distributed under the MIT License. In accordance with its terms, the copyright notice and permission notice are reproduced below verbatim from the upstream `LICENSE` file.
 

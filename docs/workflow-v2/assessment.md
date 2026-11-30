@@ -22,7 +22,7 @@ Related but out of scope for this evaluation: #33 (bounded recovery), #34 (evide
 
 **Historical claims treated as claims, not re-proven here.** That the first attempt "did not reach merge readiness" is consistent with PR #32 being closed **unmerged** and the status comment above. The retrospective's counts and its account of why the attempt stalled are not independently re-derived; they are used only as lessons. Where the retrospective contradicts agreed governance (e.g. a single readiness boolean, a mandatory validator), #38 and the agreed F-01/F-09 decisions govern.
 
-**Unresolved decisions.** `OD-ROLE` (per-role tool/MCP lockdown), `OD-BRANCH` (branch protection), `OD-ADR-LIVE` (live ADR baseline), `OD-PR-INVENTORY` (baseline/proposal inventory), `OD-SCOPE-R3` (Revision 5 scope); and the accepted-ADR baseline versus open-PR proposals. The owner has since closed PR #32 unmerged and #33/#34/#36/#37 as `not_planned`; that resolves the *disposition of those items* but **not** the `OD-*` decisions, #30's criteria or #35. #30 and #35 remain open; none of the above is resolved by this document. Note also that `main` currently has no branch protection configured (observed 2026-11-29), so `OD-BRANCH` is an open, owner-owned change.
+**Unresolved decisions.** `OD-ROLE` (per-role tool/MCP lockdown), `OD-BRANCH` (branch protection), `OD-ADR-LIVE` (live ADR baseline), `OD-PR-INVENTORY` (baseline/proposal inventory), `OD-SCOPE-R3` (Revision 5 scope); and the accepted-ADR baseline versus open-PR proposals. The owner has since closed PR #32 unmerged and #33/#34/#36/#37 as `not_planned`; that resolves the *disposition of those items* but **not** the `OD-*` decisions, #30's criteria or #35. #30 and #35 remain open; none of the above is resolved by this document. Note also that `main` currently has no branch protection configured (observed 2026-11-29), so `OD-BRANCH` is an open, owner-owned change. This assessment is the evaluator's reconciliation, **not an owner-approved decision (F-06)**; effective permissions on `v2.4.1` are unverified and legacy configuration syntax alone does not establish a defect (F-03).
 
 ## The lessons applied here
 
@@ -33,8 +33,8 @@ Related but out of scope for this evaluation: #33 (bounded recovery), #34 (evide
 | Independent evidence | Observed GitHub/CI/PR evidence is separated from contributor reports and unknowns; agent-generated comments are distinguished from human review. |
 | Avoid complexity feedback | Each defect is corrected at its cause once; no new rule, ledger entry or plan revision is added per defect. |
 | Keep governance achievable | `pr_ready` (a PR can be published) is separated from `merge_ready` (a PR may be merged), with no circular dependency. |
-| Respect configuration and privacy | **No plugin install, by decision** — selected Superpowers methods are adapted into versioned in-repo skills instead. No model/provider override, no personal configuration edit, no silent fallback. |
-| Control scope | This directory is 23 files / 1,181 lines (including 7 adapted skills); #33/#34/#36 were closed `not_planned` by the owner and #35 remains open — none is duplicated here. |
+| Respect configuration and privacy | **No plugin install, by owner direction / recommended design** — selected Superpowers methods are adapted into versioned in-repo skills instead; no configuration change of any kind is needed. The evaluation does **not** claim that a plugin install must edit personal configuration: OpenCode supports project-local `opencode.json` (F-11). No model/provider override, no silent fallback. |
+| Control scope | This directory is 23 files / 1,278 lines (including 7 adapted skills); #33/#34/#36 were closed `not_planned` by the owner and #35 remains open — none is duplicated here. |
 
 ## Reuse / Adapt / Build / Drop assessment
 
@@ -68,7 +68,7 @@ These are **proposals**, listed so that no requirement is silently discarded. Th
 - `opencode.jsonc`'s per-command push allowlist matrices and mutation-tested deny samples.
 - Fixed numerical quotas (role count, AC count, file/test/rule/ADR counts, readiness-formula size) as quality proxies — a #38 non-goal.
 
-This is a reduction from 76 reviewed paths and +13,604 lines to 23 files / 1,181 lines, including seven adapted skills. It is not a claim that #30's requirements were wrong; it is a claim that their first *implementation* carried assurance machinery disproportionate to the outcome.
+This is a reduction from 76 reviewed paths and +13,604 lines to 23 files / 1,278 lines, including seven adapted skills. It is not a claim that #30's requirements were wrong; it is a claim that their first *implementation* carried assurance machinery disproportionate to the outcome.
 
 ### Defer — explicitly, not omitted
 

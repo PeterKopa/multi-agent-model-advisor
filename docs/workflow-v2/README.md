@@ -1,8 +1,8 @@
 # Workflow v2: lightweight multi-agent development workflow — evaluation
 
-Status: **proposal / evaluation record**, dated 2026-11-29. This directory implements issue #38. It is documentation only: it adds no active OpenCode configuration, **no Superpowers plugin (by decision)**, no validator, no CI change and no product code. Nothing here is merged, approved or enforced.
+Status: **proposal / evaluation record**, dated 2026-11-29 and revised 2026-11-30 after the consolidated review of PR #39 (**Changes requested**). This directory implements issue #38. It is documentation only: it adds no active OpenCode configuration, **no Superpowers plugin (owner direction; not an owner-approved architecture decision)**, no validator, no CI change and no product code. Nothing here is merged, approved or enforced.
 
-The chosen approach: **adopt selected Superpowers working methods as adapted, versioned, project-local skills in [skills/](skills/) — and do not install the plugin.** See [skills/README.md](skills/README.md) for why.
+The **recommended** approach (the evaluator's proposal; AC-07 owner approval outstanding): **adopt selected Superpowers working methods as adapted, versioned, project-local skills in [skills/](skills/) — and do not install the plugin** (owner direction). See [skills/README.md](skills/README.md) for the corrected reasoning (F-06/F-11).
 
 ## What this is
 
@@ -14,18 +14,18 @@ These documents are the evaluation and a **proposed** minimal target workflow. T
 
 Three kinds of statement are kept distinct throughout:
 
-- **Observed / verified here** — read directly from GitHub or the local machine on 2026-11-29: OpenCode `v2.4.1`; PR #32's file inventory and review record (captured while it was still open); the F-01–F-24 review comments; the Superpowers `v7.0.2` release, MIT `LICENSE`, `.opencode/INSTALL.md` and OpenCode docs; the owner's later closures and the absence of branch protection on `main`. Each is cited where used.
-- **Upstream-documented, not observed here** — behaviour Superpowers documents for its plugin (install, skill discovery, subagent mapping), cited only to document the **rejected** option. The plugin is deliberately **not** installed; no Superpowers skill was run. Selected methods were adapted into [skills/](skills/) instead, with MIT attribution and a pinned source version.
-- **Proposed / unresolved** — the v2 design, its permissions, its gates and the owner's approval of this proposal. These are instruction-level proposals, not demonstrated enforcement. The owner has since closed PR #32 / #33 / #34 / #36 / #37 (see the status note below); no approval of this proposal was recorded.
+- **Observed / verified here** — read directly from GitHub, the official OpenCode docs or the local machine: OpenCode `v2.4.1`; PR #32's file inventory and review record (captured while it was still open); the F-01–F-24 review comments; the Superpowers `v7.0.2` sources at the **immutable commit** `22f0b463e7a5e579904dd6211a520321035526f7`; the [OpenCode config docs](https://opencode.ai/docs/config/#locations) (project-local configuration); the owner's later closures and the absence of branch protection on `main`. Each is cited where used.
+- **Upstream-documented, not observed here** — behaviour Superpowers documents for its plugin (install, skill discovery, subagent mapping), cited only to document the **not-recommended** option. The plugin is deliberately **not** installed; no Superpowers skill was run. Selected methods were adapted into [skills/](skills/) instead, with MIT attribution and a pinned source version.
+- **Proposed / unresolved** — the v2 design, its permissions, its gates and the owner's approval of this proposal. These are instruction-level proposals, not demonstrated enforcement. The owner has since closed PR #32 / #33 / #34 / #36 / #37 (see the status note below), and PR #39 received **Changes requested**; corrections are applied here but **human review and owner approval are still outstanding**.
 
 The practical pilot (AC-06) has **not been run**; see [pilot.md](pilot.md). Per the issue, an unavailable human review or capability makes the pilot incomplete rather than successful, and synthetic all-green fixtures or agent attestations are not counted as completion.
 
 ## Scope boundaries
 
-- **By this work:** no issue or PR was closed, no branch protection changed, no model/provider or personal configuration edited, no plugin installed (by decision, not as a temporary limitation), no live inference run, no merge performed.
+- **By this work:** no issue or PR was closed, no branch protection changed, no model/provider or personal configuration edited, no plugin installed (per owner direction; the wider architecture is still a proposal), no live inference run, no merge performed.
 - #30 and #35 remain open. PR #32 was closed **unmerged** by the owner and is preserved as a historical reference; #33/#34/#36/#37 were closed `not_planned` by the owner.
 - No bespoke validator, schema, ledger or state store is added. Only native GitHub evidence and concise records are proposed.
-- The seven roles are the initial target stated in #38 and are unchanged. They are invoked according to task needs, not as a mandatory seven-agent sequence.
+- The seven roles are the initial target stated in #38 and are unchanged. They are invoked according to task needs, not as a mandatory seven-agent sequence — but the **independent Reviewer and Tester checks are never skipped** (F-10).
 
 ## Owner actions observed after authoring (2026-11-29)
 
@@ -43,12 +43,39 @@ The evaluation below describes the repository as it was when written. Later the 
 
 No rationale or approval comment was recorded for any closure. **These closures are not interpreted here as approval of this proposal**: AC-07 owner approval, the independent human review and the human merge decision remain outstanding. Present-tense statements elsewhere in these documents describe the state at authoring time and are superseded by this note only where they conflict.
 
+## Consolidated review (PR #39): disposition
+
+A consolidated review of commit `ee85da11` returned **Changes requested**. It supported the lightweight hybrid **in principle** — seven roles, adapted skills, native OpenCode capabilities and GitHub governance, no new comprehensive validator — and required the corrections below. **This is review feedback, not an owner approval of the architecture (AC-07).** The review's F-01–F-11 are a **separate numbering** from the F-01–F-24 agreed findings recorded from PR #32 in `assessment.md`; they are not the same items.
+
+| Finding | Priority | Disposition in these documents |
+| --- | --- | --- |
+| F-01 | P1 | Pre-PR independent verification is separated from post-publication CI verification — [governance-and-evidence.md](governance-and-evidence.md#two-verification-phases), `workflow.md` steps 6/8, `pilot.md`, `skills/verification.md`. |
+| F-02 | P1 | Isolated workspace and single-writer ownership are established **before the first writing agent** — [workflow.md](workflow.md#the-workflow) step 3, `skills/git-handover.md`, `skills/delegation.md`, `agents/git-manager.md`. |
+| F-04 | P2 | Negative cases assigned to the correct gate: unmet criterion → `pr_ready`; stale CI evidence → `merge_ready` — [governance-and-evidence.md](governance-and-evidence.md#negative-case-deliberately-unmet-criterion--stale-evidence). |
+| F-05 | P1 | Agents and skills must be **activated and verified in the test repository before the pilot and before production migration** — [decision.md](decision.md#if-implementation-is-approved-small-independently-reviewable-follow-ups), `skills/README.md`, `pilot.md`. |
+| F-06 | Non-blocking | The recommendation is labelled as the evaluator's, not an owner-approved architecture decision — throughout, especially `decision.md`, `superpowers-evaluation.md` and `skills/README.md`. |
+| F-07 | P2 | Activation must preserve valid internal references and the MIT notice — [skills/README.md](skills/README.md#reference-preservation-f-07). |
+| F-08 | Non-blocking | Upstream sources referenced at the immutable commit `22f0b463` — [superpowers-evaluation.md](superpowers-evaluation.md#immutable-source-references). |
+| F-09 | Withdrawn | Reviewer withdrew it: missing measurements from an explicitly unexecuted pilot are not a separate defect. No action. |
+| F-10 | P2 | Trivial-task example no longer drops mandatory independent checks — [workflow.md](workflow.md#design-principles). |
+| F-11 | P2 | Corrected the overclaim that a plugin install necessarily changes personal configuration; OpenCode supports project-local config — [superpowers-evaluation.md](superpowers-evaluation.md#installation-and-configuration-behaviour-not-recommended-not-executed). |
+| F-03 | Open verification | Effective runtime permissions on `v2.4.1`; legacy configuration syntax alone does not establish a defect. |
+
+## Open verification (still outstanding)
+
+These are **not** satisfied by this evaluation and are not claimed as such:
+
+- **F-03 / AC-04** — verify effective runtime permissions on OpenCode `v2.4.1` (allowed versus technically denied operations), separately from voluntary refusals. The presence of legacy configuration syntax (e.g. PR #32's `opencode.jsonc`) is not by itself evidence of a defect.
+- **AC-02** — runtime compatibility of the adapted skills and the native tool mapping on `v2.4.1` is upstream-documented, not observed here.
+- **F-05 / AC-06** — activate and verify agents and skills in the test repository, then run the practical end-to-end pilot: a real PR, inspected CI on the exact head, the negative cases at the correct gates and a named-human review.
+- **AC-07** — owner approval. Issue #38 remains open; PR #39 is not merged.
+
 ## Contents
 
 | File | Acceptance criteria | What it contains |
 | --- | --- | --- |
 | [assessment.md](assessment.md) | AC-01 | Lessons learned; Reuse / Adapt / Build / Drop assessment; F-01–F-24 dispositions; explicit scope reductions. |
-| [superpowers-evaluation.md](superpowers-evaluation.md) | AC-02 | Pinned version, licensing, compatibility, the **rejected** plugin install, skill and subagent discovery, conflicting assumptions, limitations. |
+| [superpowers-evaluation.md](superpowers-evaluation.md) | AC-02 | Pinned immutable sources, licensing, compatibility, the **not-recommended** plugin install, skill and subagent discovery, conflicting assumptions, limitations. |
 | [skills/](skills/) | AC-02, AC-03 | Seven concise, adapted Superpowers skills (versioned, in-repo, MIT-attributed); no plugin. |
 | [workflow.md](workflow.md) | AC-03 | Issue-to-PR workflow, seven roles, mapping to the adapted skills and native capabilities, one delegation/report contract, right-sized work, write ownership, escalation. |
 | [agents/](agents/) | AC-03 | Seven concise proposed role prompts, each within the flexible 100-line guideline. |
@@ -61,11 +88,11 @@ No rationale or approval comment was recorded for any closure. **These closures 
 | AC | Status |
 | --- | --- |
 | AC-01 | Documented in `assessment.md`. |
-| AC-02 | Documented in `superpowers-evaluation.md`; version pinned; selected methods **adapted** into `skills/`; plugin **not** installed. |
-| AC-03 | Proposed in `workflow.md` and `agents/`; not activated as configuration. |
+| AC-02 | Documented in `superpowers-evaluation.md`; version pinned to immutable commit `22f0b463`; selected methods **adapted** into `skills/`; plugin **not** installed; **runtime compatibility unverified**. |
+| AC-03 | Proposed in `workflow.md` and `agents/`; not activated. Activation and verification in the **test repository** are preconditions of the pilot (F-05). |
 | AC-04 | Proposed and analysed in `governance-and-evidence.md`; effective permissions **not verified** here. |
 | AC-05 | Proposed in `governance-and-evidence.md`; no bespoke validator. |
-| AC-06 | **Incomplete by design** — pilot not run; human review unavailable in this session. See `pilot.md`. |
-| AC-07 | Comparison and recommendation delivered as a proposal; **owner approval outstanding**, no scope change, closure or migration performed **by this work**. The owner's own closures are recorded above. |
+| AC-06 | **Incomplete by design** — pilot not run; preconditions (activated/verified agents and skills) and human review unavailable in this session. See `pilot.md`. |
+| AC-07 | Comparison and recommendation delivered as a **proposal**; **owner approval outstanding** (PR #39 returned *Changes requested*), no scope change, closure or migration performed **by this work**. |
 
-No acceptance criterion is claimed satisfied by evidence of an executed workflow. "Independently reviewed" is **not** claimed for this deliverable: it is a single-agent authoring pass, and independent Reviewer/Tester and human review belong to the pilot and PR process described in `pilot.md` and `decision.md`.
+No acceptance criterion is claimed satisfied by evidence of an executed workflow. "Independently reviewed" is **not** claimed for this deliverable: it is a single-agent authoring pass, corrected against the consolidated review but still awaiting an independent Reviewer/Tester review and a human review, as described in `pilot.md` and `decision.md`.

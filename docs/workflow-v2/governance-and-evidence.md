@@ -1,6 +1,6 @@
 # AC-04 / AC-05 — Governance, permissions, privacy, evidence and gates
 
-Everything in this file is a **proposal**, except the observed facts about the installed OpenCode version, PR #32 and the repository's branch-protection state. Effective permissions were not tested on this machine; instruction-only limits are labelled as such.
+Everything in this file is a **proposal**, except the observed facts about the installed OpenCode version, PR #32, the repository's branch-protection state and OpenCode's project-local configuration support. Effective permissions were not tested on this machine; instruction-only limits are labelled as such.
 
 ## Human authority (AC-04)
 
@@ -30,25 +30,36 @@ Boundaries to be verified separately from instructions: that denied operations a
 - Personal provider/model settings, credentials and tokens stay in their existing authorized locations outside the repository. No agent edits them, no silent fallback, no unauthorized override, no restart on model unavailability — report and escalate (F-24).
 - No provider/model identifier is hardcoded in repository agent definitions.
 - Keep credentials, private prompts, source content and personal configuration out of repository evidence; use minimized or synthetic references. No live inference, paid fallback or external transfer without explicit authorization.
-- **No Superpowers plugin is installed.** The adopted methods are versioned, MIT-attributed files in [skills/](skills/), so there is no personal-config change, no outbound fetch, no telemetry and no git-backed plugin execution to approve. Installing the plugin is a rejected design option, not a pending one (see [superpowers-evaluation.md](superpowers-evaluation.md)).
+- **No Superpowers plugin is installed.** The adopted methods are versioned, MIT-attributed files in [skills/](skills/), so there is **no configuration change at all** (project-local or personal), no fetched-JS execution, no outbound fetch and no telemetry. The recommendation to avoid the plugin is the evaluator's, with the owner's direction not to install it; it is **not** based on a claim that a plugin install must edit personal configuration — OpenCode supports project-local `opencode.json` (F-11) — and it is **not** an owner-approved architecture decision (F-06). See [superpowers-evaluation.md](superpowers-evaluation.md).
 
 ## Two gates, no circular dependency (AC-05)
 
-`pr_ready` and `merge_ready` are **distinct PR-scoped stages**. Software release readiness is out of scope (F-01).
+`pr_ready` and `merge_ready` are **distinct PR-scoped stages**, backed by two distinct verification phases (below). Software release readiness is out of scope (F-01).
+
+### Two verification phases
+
+Verification is split by **when the evidence can exist**; the split is what removes the circular dependency (F-01).
+
+| Phase | When | Independent checks | Evidence available | Gate it feeds |
+| --- | --- | --- | --- | --- |
+| **Pre-PR independent verification** | Before publication, in the isolated workspace | Reviewer: plan and code against the original issue and approved criteria. Tester: local test results, acceptance-criteria coverage and expected-evidence reconciliation. | Local test runs, static references, the versioned plan, the delegation/report records. **No PR CI exists yet** — no PR has been published. | `pr_ready` |
+| **Post-publication CI verification** | After the PR exists, on the exact published head | Tester: inspect required CI logs bound to that base/head; independent review re-scoped to changed scope; named-human review recorded in the PR. | GitHub Actions runs, PR review records, human approval. | `merge_ready` |
+
+Local test execution is **not** CI and is never reported as CI evidence. Post-publication CI cannot be an input to `pr_ready`, because a PR must be published before CI can run on its head; conversely `pr_ready` never claims CI results. A head that moves after publication invalidates post-publication CI evidence for the new head, but does not retroactively void `pr_ready` — see the negative case below.
 
 ### `pr_ready` — PR preparation (a PR may be published)
 
 - A versioned plan exists and was independently reviewed against the original issue; material changes were recorded and affected review repeated.
-- Implementation is complete; appropriate tests pass locally; the independent AI code review against the original issue has no blocking findings; coverage of approved criteria is reconciled once in the PR description.
+- **Pre-PR independent verification is complete (F-01):** implementation is complete, local tests pass in the isolated workspace, the independent AI plan review and independent AI code review against the original issue have no blocking findings, and the independent Tester has reconciled acceptance-criteria coverage and expected evidence once in the PR description.
 - Write ownership was honored; no unresolved required decision remains **that is not owned by the PR process itself**.
 - Human handover approval is recorded (the human authorizes publishing the reviewed change).
-- **Does not require** PR CI results or the human PR code review — this is what removes the circular dependency. After approval, the Git Manager publishes the PR.
+- **Does not require** PR CI results or the human PR code review — those are **post-publication** evidence. This is what removes the circular dependency (F-01). After the human handover approval, the Git Manager publishes the PR.
 
 ### `merge_ready` — merge readiness (a PR may be merged by a human)
 
 - All **required** acceptance criteria have **current** evidence bound to the exact PR base/head; base/head come from trusted GitHub PR context, not contributor-supplied values (F-04/F-14).
-- Required CI checks on that head are **inspected** — distinguish `passed`, `failed`, `skipped`, `unavailable`, `blocked` and `contributor-reported`; a green unrelated check does not satisfy a missing required one (F-18).
-- The independent AI review (original issue, not just the plan) and the independent Tester evidence are current for this head; the **named-human code review** is recorded in the PR.
+- **Post-publication CI verification (F-01):** required CI checks on that exact head are **inspected** by the Tester — distinguish `passed`, `failed`, `skipped`, `unavailable`, `blocked` and `contributor-reported`; a green unrelated check does not satisfy a missing required one (F-18). CI on a previous head is stale, not passing.
+- The independent AI review (original issue, not just the plan) and the independent Tester evidence are **re-scoped to changes since publication** and current for this head; the **named-human code review** is recorded in the PR.
 - No blocking finding, unresolved required decision, contradictory report, stale verification or skipped mandatory evidence remains; optional criteria remain visible but do not automatically block (F-19).
 - ADR proposals in the PR are correctly reviewed; the accepted default-branch baseline remains authoritative.
 
@@ -71,7 +82,12 @@ Use, in order of preference:
 
 ### Negative case (deliberately unmet criterion / stale evidence)
 
-Designed for the pilot, **not executed here**: publish a PR where one required criterion is deliberately left unmet, or where a passing CI result is bound to a **previous** head while the current head has moved. Expected gate behaviour: `pr_ready` may hold for publication, but `merge_ready` stays closed with the specific missing/stale item named; a green unrelated check, an agent "done" report or a re-labelled old result must not open it. The case is described here so the pilot can assert the fail-closed behaviour without inventing an all-green fixture.
+Designed for the pilot, **not executed here**. The two cases deliberately target **different** gates (F-04):
+
+- **Case A — deliberately unmet required criterion (pre-PR gate):** leave one required criterion uncovered. Pre-PR independent verification must name it and **`pr_ready` stays closed** — publication is blocked, and `merge_ready` is never reached. A green unrelated check, an agent "done" report or a self-attestation must not open it. If the defect is only discovered after publication, `merge_ready` also stays closed with the item named.
+- **Case B — stale CI evidence (post-publication gate):** publish a PR whose CI passed, then move the head (or cite a CI result bound to a previous head). `pr_ready` was legitimately satisfied at publication and is **not** retroactively voided; **`merge_ready` stays closed** with the stale item named until CI on the current head is inspected. The old result must not be silently relabelled.
+
+This is described here so the pilot can assert fail-closed behaviour at the correct gate without inventing an all-green fixture.
 
 ## What the evidence does not prove (AC-05)
 
@@ -87,7 +103,9 @@ Stated explicitly, because the first attempt's record was weakened by over-claim
 
 ## Open items
 
-- Verify effective permissions on the installed `opencode v2.4.1` (pilot / #35), including allowed and denied operations separately from voluntary refusals.
+- Verify effective permissions on the installed `opencode v2.4.1` (F-03 / AC-04), including allowed and denied operations separately from voluntary refusals; legacy configuration syntax alone does not establish a defect.
 - Enable branch protection on `main` (owner-approved change); until then the no-direct-write / no-agent-merge boundary is instruction-only.
+- Activate and verify the seven agents and seven adapted skills in the designated **test repository** before the pilot and before any production migration (F-05); preserve internal references and the MIT notice (F-07).
+- Verify runtime compatibility of the adapted skills on `v2.4.1` (AC-02).
 - The owner has already decided the disposition of PR #32 / #33 / #34 / #36 / #37 (closed 2026-11-29). The outstanding owner decision is on **this proposal**, on #30 / #35, and on any production migration (AC-07).
-- Run the practical pilot with a real PR, inspected CI and an actual human review (AC-06).
+- Run the practical pilot with a real PR, inspected CI on the exact head and an actual named-human review (AC-06).

@@ -9,7 +9,7 @@ description: Isolated workspace, PR-only handover, and a human integration decis
 
 ## Method
 
-1. **Work in an isolated workspace.** Use a branch or worktree; never start implementation on the default branch without the human's explicit consent. Confirm the base branch before integrating.
+1. **Establish the isolated workspace before the first writing agent starts (F-02).** The Git Manager creates the branch/worktree from the agreed base, confirms it is not the default branch, and records single-writer ownership and canonical repo-relative write scopes. No Planner, Implementer or other writing agent begins until that record exists; a write that started first is a blocker, not something to clean up afterwards. Confirm the base branch before integrating.
 2. Verify the test suite on the tree about to be handed over. A failing suite stops the handover; it does not get explained away as flaky.
 3. At `pr_ready`, present only these integration options and **wait for the human's choice**:
    - **Push the feature branch and create a PR** against the agreed base, following the repository's PR template; report the URL.

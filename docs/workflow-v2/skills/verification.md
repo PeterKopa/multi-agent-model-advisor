@@ -9,13 +9,14 @@ description: Verify before declaring done, and bind every claim to executed evid
 
 ## Method
 
-1. **Run the checks on the tree you are about to hand over.** A green run only proves the tree it ran on; a result from an earlier head is stale, not passing.
-2. Verify the specific claim: acceptance-criteria coverage, test results and applicable CI evidence bound to the **exact current PR base/head** from trusted GitHub PR context.
-3. Report each check with its identity, outcome, exit status where applicable, artifact/context and a reproducible reference. A command string, a schema-valid record or a self-reported "done" is not evidence that a check executed successfully.
-4. Classify checks honestly: `passed`, `failed`, `skipped`, `unavailable`, `blocked`, `contributor-reported`. A passing unrelated check does not satisfy a missing required one. Missing, stale, contradictory, skipped or blocked **mandatory** evidence keeps the applicable gate closed; optional gaps stay visible without automatically blocking.
-5. **Independent verification is distinct from contributor assertions.** The Tester inspects real CI logs on the current head; it does not accept the Implementer's attestation as verification, and it does not claim human review.
-6. State what was not inspected and what the evidence does **not** prove. CI green does not prove OS-level network isolation or absence of defects.
-7. Use the shared [delegation/report contract](../workflow.md#one-delegationreport-contract); never silently relabel old evidence after the head moves.
+1. **Know which phase you are in (F-01).** Pre-PR verification happens in the isolated workspace before any PR exists; post-publication CI verification happens after the PR is published, on the exact head. They are separate evidence sets and are never conflated.
+2. **Pre-PR:** run the local checks on the tree about to be handed over; verify acceptance-criteria coverage, local test results and expected-evidence reconciliation against the original issue. A green local run is **not** CI evidence; no CI result exists or is claimed at this point.
+3. **Post-publication:** verify the specific claim — acceptance-criteria coverage and required **CI evidence bound to the exact current PR base/head** from trusted GitHub PR context; inspect real CI logs rather than contributor assertions. A result from an earlier head is stale, not passing.
+4. Report each check with its identity, outcome, exit status where applicable, artifact/context and a reproducible reference. A command string, a schema-valid record or a self-reported "done" is not evidence that a check executed successfully.
+5. Classify checks honestly: `passed`, `failed`, `skipped`, `unavailable`, `blocked`, `contributor-reported`. A passing unrelated check does not satisfy a missing required one. Missing, stale, contradictory, skipped or blocked **mandatory** evidence keeps the **applicable gate** closed; optional gaps stay visible without automatically blocking.
+6. **Independent verification is distinct from contributor assertions.** The Tester does not accept the Implementer's attestation as verification, and does not claim human review.
+7. State what was not inspected and what the evidence does **not** prove. CI green does not prove OS-level network isolation or absence of defects.
+8. Use the shared [delegation/report contract](../workflow.md#one-delegationreport-contract); never silently relabel old evidence after the head moves.
 
 ## Boundaries
 
@@ -25,7 +26,10 @@ description: Verify before declaring done, and bind every claim to executed evid
 
 ## Negative case
 
-A deliberately unmet criterion or a CI result bound to a previous head must keep `merge_ready` closed with the specific item named. See [governance-and-evidence.md](../governance-and-evidence.md#negative-case-deliberately-unmet-criterion--stale-evidence).
+Two negative cases, each targeting its **own** gate (F-04). See [governance-and-evidence.md](../governance-and-evidence.md#negative-case-deliberately-unmet-criterion--stale-evidence):
+
+- A **deliberately unmet required criterion** is caught by pre-PR independent verification and keeps **`pr_ready` closed** (publication blocked); `merge_ready` is never reached.
+- A **CI result bound to a previous head** keeps **`merge_ready` closed** with the stale item named until CI on the current head is inspected; `pr_ready` is not retroactively voided.
 
 ## What this skill is not
 
