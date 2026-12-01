@@ -1,5 +1,5 @@
 ---
-name: workflow-delegation
+name: delegation
 description: Delegate fresh, task-specific subagent work with single-writer coordination and bounded correction.
 ---
 
@@ -20,8 +20,8 @@ description: Delegate fresh, task-specific subagent work with single-writer coor
 ## Boundaries
 
 - The Orchestrator selects the **role and task**, never the model, provider or variant. It omits model overrides and uses the operator's effective configuration. Record actual identity where observable, else `unknown`; report unavailability and escalate — no silent fallback, config edit or restart.
-- Git writes belong to the [Git Manager](../agents/workflow-git-manager.md). Implementers do not commit, push, create worktrees or open PRs.
-- Verification is split by phase (review F-01): pre-PR independent verification in the isolated workspace, post-publication CI inspection on the published head — see [verification.md](workflow-verification.md).
+- Git writes belong to the [Git Manager](../agents/git-manager.md). Implementers do not commit, push, create worktrees or open PRs.
+- Verification is split by phase (review F-01): pre-PR independent verification in the isolated workspace, post-publication CI inspection on the published head — see [verification.md](verification.md).
 - Material scope/architecture decisions and unresolved required decisions go to the **human**. Continuous execution is for ordinary implementation only.
 
 ## Dropped from upstream

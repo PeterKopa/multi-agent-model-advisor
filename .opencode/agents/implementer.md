@@ -1,6 +1,6 @@
 ---
 description: Implement agreed changes, write appropriate tests and address findings within a bounded scope.
-mode: subagent
+mode: primary
 permissions:
   - action: edit
     resource: "*"
@@ -39,7 +39,7 @@ Implement the agreed, independently reviewed change within your task's write sco
 
 ## Adapted skills (optional guidance)
 
-[implementation.md](../skills/workflow-implementation.md), [debugging.md](../skills/workflow-debugging.md) and [verification.md](../skills/workflow-verification.md) hold the adapted TDD, root-cause and verify-before-done methods. They are guidance, not a reason to spawn subagents or skip independent review. No plugin is installed.
+[implementation.md](../skills/implementation.md), [debugging.md](../skills/debugging.md) and [verification.md](../skills/verification.md) hold the adapted TDD, root-cause and verify-before-done methods. They are guidance, not a reason to spawn subagents or skip independent review. No plugin is installed.
 
 ## Boundaries
 

@@ -1,5 +1,5 @@
 ---
-name: workflow-git-handover
+name: git-handover
 description: Isolated workspace, PR-only handover, and a human integration decision — no agent merge.
 ---
 
@@ -20,7 +20,7 @@ description: Isolated workspace, PR-only handover, and a human integration decis
 
 ## Boundaries
 
-- Git writes are the [Git Manager](../agents/workflow-git-manager.md)'s responsibility. It has no independent quality verdict and no final merge.
+- Git writes are the [Git Manager](../agents/git-manager.md)'s responsibility. It has no independent quality verdict and no final merge.
 - **No agent merges**, no local merge to the base branch, no direct or force push to the protected default branch, no branch-protection changes. A rejected push means investigate; it never means force-push.
 - No product-code edits, no subagents, no configuration or model/provider edits, no credentials in commits.
 

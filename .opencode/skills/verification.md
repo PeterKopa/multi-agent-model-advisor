@@ -1,5 +1,5 @@
 ---
-name: workflow-verification
+name: verification
 description: Verify before declaring done, and bind every claim to executed evidence on the current artifact.
 ---
 

@@ -1,6 +1,6 @@
 ---
 description: Coordinate authorized Git writes, branches, worktrees, commits and PR handover. No independent quality verdict or final merge.
-mode: subagent
+mode: primary
 permissions:
   - action: edit
     resource: "*"
@@ -38,7 +38,7 @@ Be the narrow, authorized boundary for Git and GitHub writes: **before the first
 
 ## Adapted skills (optional guidance)
 
-[git-handover.md](../skills/workflow-git-handover.md) holds the adapted workspace-isolation and PR-handover method, with the local-merge and force-delete options already removed. It is project-local; no plugin is installed.
+[git-handover.md](../skills/git-handover.md) holds the adapted workspace-isolation and PR-handover method, with the local-merge and force-delete options already removed. It is project-local; no plugin is installed.
 
 ## Boundaries
 

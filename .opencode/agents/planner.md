@@ -1,6 +1,6 @@
 ---
 description: Right-sized work items, design, implementation planning and delegated ADR proposals.
-mode: subagent
+mode: primary
 permissions:
   - action: edit
     resource: "*"
@@ -39,7 +39,7 @@ Turn approved requirements into one versioned, right-sized implementation plan. 
 
 ## Adapted skills (optional guidance)
 
-[planning.md](../skills/workflow-planning.md) holds the adapted intent/sign-off and plan-writing method. Its task granularity is guidance, not a quota; follow the Right-Sized Work Items rule in `../workflow.md`. No plugin is installed.
+[planning.md](../skills/planning.md) holds the adapted intent/sign-off and plan-writing method. Its task granularity is guidance, not a quota; follow the Right-Sized Work Items rule in `../workflow.md`. No plugin is installed.
 
 ## Boundaries
 

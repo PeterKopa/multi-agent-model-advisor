@@ -29,11 +29,11 @@ Each file below is a **concise adaptation, not a verbatim copy**. The conflictin
 | Dropped from upstream | Why | v2 rule |
 | --- | --- | --- |
 | "Always specify the model explicitly when dispatching a subagent" (SDD Model Selection) | Violates F-24 and operator-controlled model assignment | Orchestrator selects role/task only; omit overrides — see [workflow.md](../workflow.md#model-assignment-and-provenance-f-24) |
-| Local merge and force-delete options (`finishing-a-development-branch`) | No agent merge; human merges in GitHub | Only "push and create a PR" and "keep as-is" — see [git-handover.md](../../../.opencode/skills/workflow-git-handover.md) |
+| Local merge and force-delete options (`finishing-a-development-branch`) | No agent merge; human merges in GitHub | Only "push and create a PR" and "keep as-is" — see [git-handover.md](../../../.opencode/skills/git-handover.md) |
 | "Rulings, not stalls" / no human check-in | Human authority over material scope and architecture | Escalate material decisions and unresolved blockers |
-| Reviewer receives `{PLAN_OR_REQUIREMENTS}` (the plan) | AC-05: independent Reviewer checks the original issue | Original issue + accepted ADRs are the authority — see [review.md](../../../.opencode/skills/workflow-review.md) |
-| Implementer commits, controller creates worktrees | Git Manager owns Git writes | Implementer writes files only — see [delegation.md](../../../.opencode/skills/workflow-delegation.md) |
-| "2–5 minute tasks with complete code" | Rigid quota, a #38 non-goal | Right-Sized Work Items — see [planning.md](../../../.opencode/skills/workflow-planning.md) |
+| Reviewer receives `{PLAN_OR_REQUIREMENTS}` (the plan) | AC-05: independent Reviewer checks the original issue | Original issue + accepted ADRs are the authority — see [review.md](../../../.opencode/skills/review.md) |
+| Implementer commits, controller creates worktrees | Git Manager owns Git writes | Implementer writes files only — see [delegation.md](../../../.opencode/skills/delegation.md) |
+| "2–5 minute tasks with complete code" | Rigid quota, a #38 non-goal | Right-Sized Work Items — see [planning.md](../../../.opencode/skills/planning.md) |
 | `diagnosing-superpowers`, `writing-skills`, `using-superpowers`, bootstrap injection, telemetry | Need the plugin or add unneeded complexity | Not taken |
 
 Skills are **guidance, not enforcement**. They do not restate the shared [delegation/report contract](../workflow.md#one-delegationreport-contract) or the [proposed permission matrix](../governance-and-evidence.md#proposed-permission-matrix-ac-04); they reference them. No skill duplicates a procedure already defined in the seven role prompts.
@@ -42,13 +42,13 @@ Skills are **guidance, not enforcement**. They do not restate the shared [delega
 
 | File | Adapted from | Issue #38 area | Used by |
 | --- | --- | --- | --- |
-| [planning.md](../../../.opencode/skills/workflow-planning.md) | `brainstorming`, `writing-plans` | Planning | Planner, Orchestrator |
-| [delegation.md](../../../.opencode/skills/workflow-delegation.md) | `subagent-driven-development`, `dispatching-parallel-agents` | Task delegation | Orchestrator, Explorer |
-| [implementation.md](../../../.opencode/skills/workflow-implementation.md) | `test-driven-development` | Implementation | Implementer |
-| [review.md](../../../.opencode/skills/workflow-review.md) | `requesting-code-review`, `receiving-code-review` | Review | Reviewer, Orchestrator |
-| [debugging.md](../../../.opencode/skills/workflow-debugging.md) | `systematic-debugging` | Debugging | Implementer, Orchestrator |
-| [verification.md](../../../.opencode/skills/workflow-verification.md) | `verification-before-completion` | Verification | Tester, Implementer |
-| [git-handover.md](../../../.opencode/skills/workflow-git-handover.md) | `using-git-worktrees`, `finishing-a-development-branch` | Git workflows | Git Manager |
+| [planning.md](../../../.opencode/skills/planning.md) | `brainstorming`, `writing-plans` | Planning | Planner, Orchestrator |
+| [delegation.md](../../../.opencode/skills/delegation.md) | `subagent-driven-development`, `dispatching-parallel-agents` | Task delegation | Orchestrator, Explorer |
+| [implementation.md](../../../.opencode/skills/implementation.md) | `test-driven-development` | Implementation | Implementer |
+| [review.md](../../../.opencode/skills/review.md) | `requesting-code-review`, `receiving-code-review` | Review | Reviewer, Orchestrator |
+| [debugging.md](../../../.opencode/skills/debugging.md) | `systematic-debugging` | Debugging | Implementer, Orchestrator |
+| [verification.md](../../../.opencode/skills/verification.md) | `verification-before-completion` | Verification | Tester, Implementer |
+| [git-handover.md](../../../.opencode/skills/git-handover.md) | `using-git-worktrees`, `finishing-a-development-branch` | Git workflows | Git Manager |
 
 `executing-plans` (inline execution) is not taken: the v2 workflow always uses the independent Reviewer/Tester path. The seven files above cover all seven areas named in #38.
 
@@ -62,11 +62,11 @@ Activate **and verify** the seven agent prompts and these seven skills in the [d
 
 ### Reference preservation (review F-07)
 
-The skills now live in `.opencode/skills/` with distinct `workflow-*` filenames. When they were **moved** here from `docs/workflow-v2/skills/`, every repo-relative link was re-pointed to its new target — parent documents under `docs/workflow-v2/`, sibling skills and the seven agent prompts under `.opencode/agents/` — and in **every** skill a same-directory `THIRD-PARTY-NOTICE.md` link keeps the MIT attribution reachable. The internal-link check was re-run after the move (**0 broken links**), with the notice reachable from all seven skills (review F-07 satisfied for this relocation).
+The skills now live in `.opencode/skills/` under their seven skill names. When they were **moved** here from `docs/workflow-v2/skills/`, every repo-relative link was re-pointed to its new target — parent documents under `docs/workflow-v2/`, sibling skills and the seven agent prompts under `.opencode/agents/` — and in **every** skill a same-directory `THIRD-PARTY-NOTICE.md` link keeps the MIT attribution reachable. The internal-link check was re-run after the move (**0 broken links**), with the notice reachable from all seven skills (review F-07 satisfied for this relocation).
 
-The files were **moved, not copied**, so there is **no canonical `docs/workflow-v2/` twin** and no V1 `<name>/SKILL.md` directory form — `.opencode/skills/workflow-*.md` is the one V2 source. The reference preservation above is therefore already done for this relocation; no dangling references remain and the attribution is intact. **When activating in the designated test repository (review F-05), re-run the internal-link check and confirm the MIT notice is still reachable from every skill** — do not leave dangling references and do not silently drop the attribution.
+The files were **moved, not copied**, so there is **no canonical `docs/workflow-v2/` twin** and no V1 `<name>/SKILL.md` directory form — `.opencode/skills/*.md` is the one V2 source. The reference preservation above is therefore already done for this relocation; no dangling references remain and the attribution is intact. **When activating in the designated test repository (review F-05), re-run the internal-link check and confirm the MIT notice is still reachable from every skill** — do not leave dangling references and do not silently drop the attribution.
 
-Distinct `workflow-*` names are already applied so the skills never shadow upstream or project skills (and the seven `workflow-*` agent IDs never override the operator's globally configured role agents). No `plugins` entry, no plugin cache, no restart for a plugin (none is installed) and no V1 fallback.
+The seven skill names and seven role IDs are the ones requested in #38. The project agent definitions merge with (do not replace) the operator's global configuration: the six globally configured models are retained and the project permission rules are appended. No `plugins` entry, no plugin cache, no restart for a plugin (none is installed) and no V1 fallback.
 
 ## Maintenance
 

@@ -1,6 +1,6 @@
 ---
 description: Read-only research, repository exploration and concise, evidence-based context discovery.
-mode: subagent
+mode: primary
 permissions:
   - action: edit
     resource: "*"
@@ -38,7 +38,7 @@ Answer bounded discovery questions with concise, evidence-based context: relevan
 
 ## Adapted skills (optional guidance)
 
-The parallel read-only discovery method in [delegation.md](../skills/workflow-delegation.md) applies when the Orchestrator authorizes it. Keep every branch read-only. These are project-local, adapted skills — no plugin is installed.
+The parallel read-only discovery method in [delegation.md](../skills/delegation.md) applies when the Orchestrator authorizes it. Keep every branch read-only. These are project-local, adapted skills — no plugin is installed.
 
 ## Boundaries
 

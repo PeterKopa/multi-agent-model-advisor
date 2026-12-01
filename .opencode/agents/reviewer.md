@@ -1,6 +1,6 @@
 ---
 description: Independent plan review and independent requirements/code review against the original issue.
-mode: subagent
+mode: primary
 permissions:
   - action: edit
     resource: "*"
@@ -39,7 +39,7 @@ Review independently: first the versioned plan, then the implementation — **ag
 
 ## Adapted skills (optional guidance)
 
-[review.md](../skills/workflow-review.md) holds the adapted method, with the **original issue** — not the plan brief — as the reviewer's authority. It is project-local; no plugin is installed.
+[review.md](../skills/review.md) holds the adapted method, with the **original issue** — not the plan brief — as the reviewer's authority. It is project-local; no plugin is installed.
 
 ## Boundaries
 

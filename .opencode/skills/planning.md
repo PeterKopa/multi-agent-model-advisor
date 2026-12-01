@@ -1,5 +1,5 @@
 ---
-name: workflow-planning
+name: planning
 description: Draw out intent, get human sign-off, and write one versioned right-sized plan before implementation.
 ---
 

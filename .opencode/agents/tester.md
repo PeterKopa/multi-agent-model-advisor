@@ -1,6 +1,6 @@
 ---
 description: Independently verify acceptance criteria, test results and applicable CI evidence.
-mode: subagent
+mode: primary
 permissions:
   - action: edit
     resource: "*"
@@ -38,7 +38,7 @@ Verify independently that the acceptance criteria are met. Verification has two 
 
 ## Adapted skills (optional guidance)
 
-[verification.md](../skills/workflow-verification.md) holds the adapted verify-before-done method. It is guidance; it does not replace inspecting real CI logs. No plugin is installed.
+[verification.md](../skills/verification.md) holds the adapted verify-before-done method. It is guidance; it does not replace inspecting real CI logs. No plugin is installed.
 
 ## Boundaries
 

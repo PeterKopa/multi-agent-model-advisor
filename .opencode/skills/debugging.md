@@ -1,5 +1,5 @@
 ---
-name: workflow-debugging
+name: debugging
 description: Find root causes with evidence, and prefer deterministic guards for repeated mechanical errors.
 ---
 

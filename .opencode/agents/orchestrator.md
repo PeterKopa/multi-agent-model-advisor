@@ -42,7 +42,7 @@ You are accountable for one issue from intake to PR handover. Read the issue and
 
 ## Adapted skills (optional guidance)
 
-[planning](../skills/workflow-planning.md) for intake, [delegation](../skills/workflow-delegation.md) for dispatch, [review](../skills/workflow-review.md) for consolidating feedback. These are the project-local, adapted skills in [skills/](../skills/) — **no Superpowers plugin is installed**. Skills are guidance; they do not override these boundaries or operator configuration.
+[planning](../skills/planning.md) for intake, [delegation](../skills/delegation.md) for dispatch, [review](../skills/review.md) for consolidating feedback. These are the project-local, adapted skills in [skills/](../skills/) — **no Superpowers plugin is installed**. Skills are guidance; they do not override these boundaries or operator configuration.
 
 ## Boundaries
 

@@ -25,9 +25,9 @@ The practical pilot (AC-06) has **not been run**; see [pilot.md](pilot.md). Per 
 **OpenCode V2 is the only supported target for this deliverable. A V1 fallback is not wanted and counts as the goal being missed.** Accordingly:
 
 - All seven agent prompts and seven skills use **native V2 syntax only**: `permissions` (ordered `{action, resource, effect}` list) with V2 actions (`shell`, `subagent`, `edit`, `webfetch`); no V1 frontmatter fields (`permission`, `tools`) and no V1 tool/action names (`bash`, `task`, `write`, `patch`), no `name` override on agents (IDs are path-derived), no mixed V1/V2 frontmatter. Per the [V2 migration docs](https://opencode.ai/docs/migrate-v1/#agent-files), a file using `permissions` is read as V2 — the deprecated V1 auto-translation is **not** relied upon.
-- The seven skills keep their `name` frontmatter field because it is a native V2 **display label**; their IDs are path-derived from `.opencode/skills/workflow-*.md`. No V1 `SKILL.md` directory form is used.
+- The seven skills keep their `name` frontmatter field because it is a native V2 **display label**; their IDs are path-derived from `.opencode/skills/*.md`. No V1 `SKILL.md` directory form is used.
 - This is a **version-target decision by the owner**, not AC-07 approval of the workflow architecture, not a runtime-verification result and not a claim that V1 cannot read a Markdown file.
-- Evidence of the current state (observed 2026-12-01 on `opencode v2.4.1`): `opencode debug agents` reports seven new `workflow-*` agents with no change to the operator's six existing role agents and `model: None` (operator-controlled, review F-24); the harness advertises seven `workflow-*` skills. `THIRD-PARTY-NOTICE.md` has no `description` and is therefore registered but **not** advertised. These are **configuration/discovery observations**, not proof of effective permission enforcement (review F-03 / AC-04), runtime compatibility (AC-02) or an executed workflow (AC-06).
+- Evidence of the current state (observed 2026-12-01 on `opencode v2.4.1`): `opencode debug agents` lists all seven roles under their names as `primary` agents. The six globally configured roles keep their operator-configured models and gain the project permission rules; `explorer` is newly added with no model set. The harness advertises all seven skills under their names, while `THIRD-PARTY-NOTICE.md` (no `description`) is registered but **not** advertised. These are **configuration/discovery observations**, not proof of effective permission enforcement (review F-03 / AC-04), runtime compatibility (AC-02) or an executed workflow (AC-06).
 
 ## Scope boundaries
 
@@ -87,7 +87,7 @@ These are **not** satisfied by this evaluation and are not claimed as such:
 | [superpowers-evaluation.md](superpowers-evaluation.md) | AC-02 | Pinned immutable sources, licensing, compatibility, the **not-recommended** plugin install, skill and subagent discovery, conflicting assumptions, limitations. |
 | [skills/](../../.opencode/skills/) | AC-02, AC-03 | Seven native V2, adapted Superpowers skills (versioned, in-repo, MIT-attributed); no plugin. |
 | [workflow.md](workflow.md) | AC-03 | Issue-to-PR workflow, seven roles, mapping to the adapted skills and native capabilities, one delegation/report contract, right-sized work, write ownership, escalation. |
-| [agents/](../../.opencode/agents/) | AC-03 | Seven native V2 proposed role prompts with distinct `workflow-*` IDs, each within the flexible 100-line guideline. |
+| [agents/](../../.opencode/agents/) | AC-03 | Seven native V2 proposed role prompts under the seven role names, each within the flexible 100-line guideline. |
 | [governance-and-evidence.md](governance-and-evidence.md) | AC-04, AC-05 | Human authority, permissions, privacy; minimal evidence and `pr_ready` / `merge_ready` gates. |
 | [pilot.md](pilot.md) | AC-06 | Bounded pilot design and an honest "not executed / incomplete" status. |
 | [decision.md](decision.md) | AC-07 | Comparison, recommendation, trade-offs, risks, disposition of #30/PR #32, follow-up work items, owner approval. |
@@ -98,7 +98,7 @@ These are **not** satisfied by this evaluation and are not claimed as such:
 | --- | --- |
 | AC-01 | Documented in `assessment.md`. |
 | AC-02 | Documented in `superpowers-evaluation.md`; version pinned to immutable commit `22f0b463`; selected methods **adapted** into `.opencode/skills/`; plugin **not** installed. **Static V2 syntax and discovery are observed on `v2.4.1`; effective runtime behaviour is unverified.** |
-| AC-03 | Proposed native V2 configuration in `.opencode/agents/` and `.opencode/skills/`. **Discovery on this branch was observed** (`opencode debug agents`: 19 → 26, seven distinct `workflow-*` IDs, no global agent overridden; seven skills advertised by the harness). F-05 activation/verification in the **test repository** and runtime enforcement remain open pilot preconditions. |
+| AC-03 | Proposed native V2 configuration in `.opencode/agents/` and `.opencode/skills/`, under the seven role names and seven skill names. **Discovery on this branch was observed** (`opencode debug agents`: all seven roles present as `primary`; the six global models retained, `explorer` added; seven skills advertised by the harness). F-05 activation/verification in the **test repository** and runtime enforcement remain open pilot preconditions. |
 | AC-04 | Proposed and analysed in `governance-and-evidence.md`; effective permissions **not verified** here. |
 | AC-05 | Proposed in `governance-and-evidence.md`; no bespoke validator. |
 | AC-06 | **Incomplete by design** — pilot not run; preconditions (activated/verified agents and skills) and human review unavailable in this session. See `pilot.md`. |

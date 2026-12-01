@@ -1,5 +1,5 @@
 ---
-name: workflow-implementation
+name: implementation
 description: Implement agreed changes test-first with minimal, cohesive code.
 ---
 
@@ -13,14 +13,14 @@ description: Implement agreed changes test-first with minimal, cohesive code.
 2. Keep changes cohesive and minimal: YAGNI and DRY over speculative generality. Do not expand the task's write scope.
 3. Run tests and builds only in **isolated scratch**; never mutate shared state or another task's workspace.
 4. Report executed checks through the shared [delegation/report contract](../../docs/workflow-v2/workflow.md#one-delegationreport-contract) with command/check identity, outcome, exit status and the artifact they ran on. A command string alone is not evidence.
-5. Address findings within the Orchestrator's bounded correction budget. A repeated equivalent approach is not a new attempt; request a [recovery review](workflow-delegation.md) when progress stalls.
+5. Address findings within the Orchestrator's bounded correction budget. A repeated equivalent approach is not a new attempt; request a [recovery review](delegation.md) when progress stalls.
 6. Verify that an edit was actually applied before reporting it as done. State `Partial` or `Blocked` honestly, with reasons.
 
 ## Boundaries
 
 - Work from fresh, task-specific context; do not inherit or forward conversation histories.
 - No commits, pushes, branch/worktree changes, PR creation or merges. No configuration or model/provider edits.
-- Do not launch subagents, do not self-approve, and do not bypass the independent Reviewer/Tester gates. See [verification.md](workflow-verification.md) before declaring completion.
+- Do not launch subagents, do not self-approve, and do not bypass the independent Reviewer/Tester gates. See [verification.md](verification.md) before declaring completion.
 
 ## Dropped from upstream
 

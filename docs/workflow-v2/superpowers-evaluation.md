@@ -27,14 +27,14 @@ Raw file prefix for the paths below: `https://raw.githubusercontent.com/obra/sup
 | `docs/README.opencode.md` | skill priority, bootstrap, V2 host contracts |
 | `LICENSE` | MIT notice reproduced in [THIRD-PARTY-NOTICE.md](../../.opencode/skills/THIRD-PARTY-NOTICE.md) |
 | `package.json` | `"version": "7.0.2"` |
-| `skills/brainstorming/SKILL.md`, `skills/writing-plans/SKILL.md` | [planning.md](../../.opencode/skills/workflow-planning.md) |
-| `skills/subagent-driven-development/SKILL.md` | [delegation.md](../../.opencode/skills/workflow-delegation.md), model-selection conflict |
-| `skills/dispatching-parallel-agents/SKILL.md` | [delegation.md](../../.opencode/skills/workflow-delegation.md) |
-| `skills/test-driven-development/SKILL.md` | [implementation.md](../../.opencode/skills/workflow-implementation.md) |
-| `skills/requesting-code-review/SKILL.md`, `skills/receiving-code-review/SKILL.md` | [review.md](../../.opencode/skills/workflow-review.md) |
-| `skills/systematic-debugging/SKILL.md` | [debugging.md](../../.opencode/skills/workflow-debugging.md) |
-| `skills/verification-before-completion/SKILL.md` | [verification.md](../../.opencode/skills/workflow-verification.md) |
-| `skills/using-git-worktrees/SKILL.md`, `skills/finishing-a-development-branch/SKILL.md` | [git-handover.md](../../.opencode/skills/workflow-git-handover.md) |
+| `skills/brainstorming/SKILL.md`, `skills/writing-plans/SKILL.md` | [planning.md](../../.opencode/skills/planning.md) |
+| `skills/subagent-driven-development/SKILL.md` | [delegation.md](../../.opencode/skills/delegation.md), model-selection conflict |
+| `skills/dispatching-parallel-agents/SKILL.md` | [delegation.md](../../.opencode/skills/delegation.md) |
+| `skills/test-driven-development/SKILL.md` | [implementation.md](../../.opencode/skills/implementation.md) |
+| `skills/requesting-code-review/SKILL.md`, `skills/receiving-code-review/SKILL.md` | [review.md](../../.opencode/skills/review.md) |
+| `skills/systematic-debugging/SKILL.md` | [debugging.md](../../.opencode/skills/debugging.md) |
+| `skills/verification-before-completion/SKILL.md` | [verification.md](../../.opencode/skills/verification.md) |
+| `skills/using-git-worktrees/SKILL.md`, `skills/finishing-a-development-branch/SKILL.md` | [git-handover.md](../../.opencode/skills/git-handover.md) |
 
 The independent OpenCode reference for project-local configuration (review F-11) is `https://opencode.ai/docs/config/#locations` — official docs, not the Superpowers repository.
 
@@ -65,22 +65,22 @@ This section records **why installation is not recommended**, from upstream and 
 ## Skill discovery and subagent support
 
 - **With the plugin (not used):** skills are discovered through OpenCode's native `skill` tool, registered via V2 `ctx.skill.transform()`. Subagents map to the `subagent` tool with `agent: "general"` / `"explore"`; V2 renamed `task`→`subagent` and `bash`→`shell`, consolidated `write`/`patch`/`apply_patch` into `edit`, and dropped the todo tool entirely, so a plan is tracked in a markdown file. (The plugin's own INSTALL.md uses older V1-era tool names; the deliverable targets native V2 only.)
-- **In v2 (proposed, observed discovery):** the seven native V2 project-local skill files now live in `.opencode/skills/` with distinct `workflow-*` IDs and are **statically discovered/advertised** by the harness on `v2.4.1` on this branch. That is a configuration observation, not an executed run. **Activation and verification must happen in the designated test repository before the practical pilot and before any production migration (review F-05)** — see [skills/README.md](skills/README.md#activation-owner-approved-later). Subagent delegation uses the native `subagent` tool with the seven operator-configured project agents, not `general`/`explore`. The V2 "no todo tool" fact is why the versioned plan is a markdown document in the PR.
+- **In v2 (proposed, observed discovery):** the seven native V2 project-local skill files now live in `.opencode/skills/` under their seven skill names and are **statically discovered/advertised** by the harness on `v2.4.1` on this branch. That is a configuration observation, not an executed run. **Activation and verification must happen in the designated test repository before the practical pilot and before any production migration (review F-05)** — see [skills/README.md](skills/README.md#activation-owner-approved-later). Subagent delegation uses the native `subagent` tool with the seven operator-configured project agents, not `general`/`explore`. The V2 "no todo tool" fact is why the versioned plan is a markdown document in the PR.
 - Subagent support is native OpenCode capability, not a scheduler — it fits "prefer native capabilities".
 
 ## Reusable skills assessed against project requirements
 
 | Superpowers skill | Reuse value | Disposition in v2 |
 | --- | --- | --- |
-| `brainstorming` | Human sign-off on intent before building | Adapted → [planning.md](../../.opencode/skills/workflow-planning.md) |
-| `writing-plans` (+ `executing-plans` idea) | Versioned plan as a markdown file | Adapted → [planning.md](../../.opencode/skills/workflow-planning.md); inline execution path not taken |
-| `subagent-driven-development` (SDD) | Fresh subagent per task, isolated context, single-writer, bounded fix loop | Adapted → [delegation.md](../../.opencode/skills/workflow-delegation.md) |
-| `dispatching-parallel-agents` | Parallel read-only discovery | Adapted → [delegation.md](../../.opencode/skills/workflow-delegation.md) (Explorer) |
-| `test-driven-development` | RED/GREEN/REFACTOR, YAGNI/DRY | Adapted → [implementation.md](../../.opencode/skills/workflow-implementation.md) |
-| `requesting-code-review` / `receiving-code-review` | Independent reviewer, severity findings, constructive feedback | Adapted → [review.md](../../.opencode/skills/workflow-review.md) |
-| `systematic-debugging` | Root cause, evidence over guesses | Adapted → [debugging.md](../../.opencode/skills/workflow-debugging.md) |
-| `verification-before-completion` | Verify before claiming done | Adapted → [verification.md](../../.opencode/skills/workflow-verification.md) |
-| `using-git-worktrees` + `finishing-a-development-branch` | Isolated workspace, human integration decision | Adapted → [git-handover.md](../../.opencode/skills/workflow-git-handover.md), PR path only |
+| `brainstorming` | Human sign-off on intent before building | Adapted → [planning.md](../../.opencode/skills/planning.md) |
+| `writing-plans` (+ `executing-plans` idea) | Versioned plan as a markdown file | Adapted → [planning.md](../../.opencode/skills/planning.md); inline execution path not taken |
+| `subagent-driven-development` (SDD) | Fresh subagent per task, isolated context, single-writer, bounded fix loop | Adapted → [delegation.md](../../.opencode/skills/delegation.md) |
+| `dispatching-parallel-agents` | Parallel read-only discovery | Adapted → [delegation.md](../../.opencode/skills/delegation.md) (Explorer) |
+| `test-driven-development` | RED/GREEN/REFACTOR, YAGNI/DRY | Adapted → [implementation.md](../../.opencode/skills/implementation.md) |
+| `requesting-code-review` / `receiving-code-review` | Independent reviewer, severity findings, constructive feedback | Adapted → [review.md](../../.opencode/skills/review.md) |
+| `systematic-debugging` | Root cause, evidence over guesses | Adapted → [debugging.md](../../.opencode/skills/debugging.md) |
+| `verification-before-completion` | Verify before claiming done | Adapted → [verification.md](../../.opencode/skills/verification.md) |
+| `using-git-worktrees` + `finishing-a-development-branch` | Isolated workspace, human integration decision | Adapted → [git-handover.md](../../.opencode/skills/git-handover.md), PR path only |
 | `diagnosing-superpowers`, `writing-skills`, `using-superpowers`, bootstrap injection, telemetry | Need the plugin or add unneeded complexity | **Not taken** |
 
 ### Conflicting model assignment (F-24 / #38)
@@ -97,7 +97,7 @@ The project's governance is stricter: Git writes are coordinated by the Git Mana
 
 ### Conflicting review independence
 
-SDD dispatches its task reviewer from the same controller that planned and executed the work, and `requesting-code-review` hands the reviewer the plan/task brief rather than the original issue. #38 requires one accountable Orchestrator with **independent Reviewer and Tester** responsibilities, and AC-05 requires the Reviewer to check the original issue. **Adaptation:** [review.md](../../.opencode/skills/workflow-review.md) makes the original issue and accepted ADRs the reviewer's authority; the Tester independently checks acceptance criteria, test results and CI. A separate human review is a mandatory PR gate, which Superpowers does not model.
+SDD dispatches its task reviewer from the same controller that planned and executed the work, and `requesting-code-review` hands the reviewer the plan/task brief rather than the original issue. #38 requires one accountable Orchestrator with **independent Reviewer and Tester** responsibilities, and AC-05 requires the Reviewer to check the original issue. **Adaptation:** [review.md](../../.opencode/skills/review.md) makes the original issue and accepted ADRs the reviewer's authority; the Tester independently checks acceptance criteria, test results and CI. A separate human review is a mandatory PR gate, which Superpowers does not model.
 
 ### Conflicting escalation and human authority
 
