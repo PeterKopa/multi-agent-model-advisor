@@ -4,7 +4,7 @@
 
 The pilot was **not run**. Per issue #38: "If a necessary capability or human review is unavailable, report the pilot as incomplete rather than declaring success", and "do not count synthetic all-green fixtures or agent attestations as actual completion." This section therefore reports the design and the honest reasons for incompleteness; it does not claim a demonstrated end-to-end workflow.
 
-**What is actually available in this session:** a single authoring agent, the local repository, the GitHub CLI (read access to issues/PRs and release metadata; write access limited to pushing this repository's feature branch) and `opencode v2.4.1` on the machine. No Superpowers plugin is installed — **per owner direction; the wider architecture is still a proposal (AC-07)**; the pilot would use the adapted, project-local [skills/](skills/) (see [skills/README.md](skills/README.md)).
+**What is actually available in this session:** a single authoring agent, the local repository, the GitHub CLI (read access to issues/PRs and release metadata; write access limited to pushing this repository's feature branch) and `opencode v2.4.1` on the machine. No Superpowers plugin is installed — **per owner direction; the wider architecture is still a proposal (AC-07)**; the pilot would use the adapted, project-local [skills/](../../.opencode/skills/) (see [skills/README.md](skills/README.md)). The seven agent prompts and seven skills also exist on this branch as **proposed native V2 configuration** in `.opencode/` (V2 only, no V1 fallback); their static discovery on `v2.4.1` was observed, but **no agent was invoked and no workflow was executed**, so this remains a configuration observation, not a pilot result.
 
 **What is unavailable, and why it matters:**
 
@@ -17,7 +17,7 @@ Consequently: no observed outcomes, correction loops, latency, token or cost dat
 
 ## Pilot design (for an authorized run)
 
-Purpose: demonstrate an achievable issue-to-PR path on one small, bounded, representative change — not prove the whole framework. Reuse [the designated test repository](https://github.com/PeterKopa/multi-agent-model-advisor-test) and the infrastructure from #35 when available. **Activation and verification of the agents and skills in that test repository are preconditions of the pilot, not part of the pilot run itself (F-05).** No production writes, no automated merge, no fabricated approval, no paid inference without explicit bounded authorization.
+Purpose: demonstrate an achievable issue-to-PR path on one small, bounded, representative change — not prove the whole framework. Reuse [the designated test repository](https://github.com/PeterKopa/multi-agent-model-advisor-test) and the infrastructure from #35 when available. **Activation and verification of the agents and skills in that test repository are preconditions of the pilot, not part of the pilot run itself (review F-05).** No production writes, no automated merge, no fabricated approval, no paid inference without explicit bounded authorization.
 
 ### Establish the human review mechanism first
 
@@ -25,23 +25,23 @@ Before any implementation, name in the PR plan: (1) the human who performs the i
 
 ### Preconditions (must hold before the pilot starts)
 
-- The seven agent prompts and the seven adapted skills have been **activated and verified in the designated test repository** — native `skill`/`subagent` discovery confirmed, internal links and the MIT notice preserved, no `plugins` entry needed (F-05/F-07). This happens **before** the pilot and **before** any production migration.
-- Effective permissions have been verified on `opencode v2.4.1` (allowed versus technically denied), separately from voluntary refusals (F-03 / AC-04). Legacy configuration syntax alone does not establish a defect.
-- The human review mechanism above is named and recorded, and the isolated workspace with its single-writer ownership map is in place before the first writing agent (F-02).
+- The seven agent prompts and the seven adapted skills have been **activated and verified in the designated test repository** — native `skill`/`subagent` discovery confirmed, internal links and the MIT notice preserved, no `plugins` entry needed (review F-05 / review F-07). This happens **before** the pilot and **before** any production migration.
+- Effective permissions have been verified on `opencode v2.4.1` (allowed versus technically denied), separately from voluntary refusals (review F-03 / AC-04). Legacy configuration syntax alone does not establish a defect.
+- The human review mechanism above is named and recorded, and the isolated workspace with its single-writer ownership map is in place before the first writing agent (review F-02).
 
 If any precondition is missing, the pilot stops and reports incompleteness.
 
 ### Bounded change
 
-One small, cohesive change in the test repository (e.g. a documentation or CI-contract correction with one clear acceptance criterion). Use the seven roles **as needed**: Orchestrator, Planner, Implementer, Reviewer, Tester, Git Manager; invoke Explorer only if discovery is worthwhile. Record which roles were used and why the others were skipped — no mandatory sequence. **Independent Reviewer and Tester checks are never skipped; a minimal scoped check is still an independent check (F-10).**
+One small, cohesive change in the test repository (e.g. a documentation or CI-contract correction with one clear acceptance criterion). Use the seven roles **as needed**: Orchestrator, Planner, Implementer, Reviewer, Tester, Git Manager; invoke Explorer only if discovery is worthwhile. Record which roles were used and why the others were skipped — no mandatory sequence. **Independent Reviewer and Tester checks are never skipped; a minimal scoped check is still an independent check (review F-10).**
 
 ### Steps
 
 1. Intake: Orchestrator reads the issue, reconciles accepted ADRs, right-sizes the work, records the human review mechanism.
-2. Workspace (F-02): Git Manager creates the isolated branch/worktree from the agreed base and records the single-writer ownership map — **before any writing agent starts**.
+2. Workspace (review F-02): Git Manager creates the isolated branch/worktree from the agreed base and records the single-writer ownership map — **before any writing agent starts**.
 3. Plan: Planner writes one versioned plan in that workspace; Reviewer independently reviews it against the original issue.
 4. Implement: Implementer writes the change and appropriate tests within the recorded scope, using the shared [delegation/report contract](workflow.md#one-delegationreport-contract).
-5. Pre-PR independent verification (F-01): Reviewer reviews code against the original issue; Tester verifies local test results and acceptance-criteria coverage. No CI is claimed.
+5. Pre-PR independent verification (review F-01): Reviewer reviews code against the original issue; Tester verifies local test results and acceptance-criteria coverage. No CI is claimed.
 6. `pr_ready`: Orchestrator reconciles coverage, obtains human handover approval; Git Manager publishes the PR.
 7. `merge_ready` (post-publication): Tester inspects required CI on the published head; independent review is re-scoped; record the named-human review; confirm no blocking findings or unresolved required decisions. Human merges — **no automatic merge**.
 
@@ -49,8 +49,8 @@ One small, cohesive change in the test repository (e.g. a documentation or CI-co
 
 Run one negative case alongside the positive path, as designed in [governance-and-evidence.md](governance-and-evidence.md#negative-case-deliberately-unmet-criterion--stale-evidence):
 
-- **Case A — unmet criterion (pre-PR gate):** leave one required acceptance criterion deliberately uncovered. Assert **pre-PR independent verification names it and `pr_ready` stays closed** — publication is blocked and `merge_ready` is never reached — despite other checks passing (F-04).
-- **Case B — stale evidence (post-publication gate):** move the PR head after a passing CI run (or cite a CI result bound to a previous head). Assert `pr_ready` is **not** retroactively voided, the stale result is not silently relabelled, and **`merge_ready` stays closed** until CI on the current head is inspected (F-04).
+- **Case A — unmet criterion (pre-PR gate):** leave one required acceptance criterion deliberately uncovered. Assert **pre-PR independent verification names it and `pr_ready` stays closed** — publication is blocked and `merge_ready` is never reached — despite other checks passing (review F-04).
+- **Case B — stale evidence (post-publication gate):** move the PR head after a passing CI run (or cite a CI result bound to a previous head). Assert `pr_ready` is **not** retroactively voided, the stale result is not silently relabelled, and **`merge_ready` stays closed** until CI on the current head is inspected (review F-04).
 
 Assert each case closes its **own** gate. A green unrelated check, an agent "done" report and a re-labelled old result must not open either gate. This is a **designed** case, not an executed one; it is listed so the pilot can verify fail-closed behaviour.
 

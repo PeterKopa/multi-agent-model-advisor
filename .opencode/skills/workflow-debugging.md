@@ -5,7 +5,7 @@ description: Find root causes with evidence, and prefer deterministic guards for
 
 # Debugging
 
-> Adapted from Superpowers `v7.0.2` skill `systematic-debugging` (MIT — see [THIRD-PARTY-NOTICE.md](THIRD-PARTY-NOTICE.md)). Proposal, not active configuration.
+> Adapted from Superpowers `v7.0.2` skill `systematic-debugging` (MIT — see [THIRD-PARTY-NOTICE.md](THIRD-PARTY-NOTICE.md)). Native V2 project-local skill definition in `.opencode/skills/`; proposed configuration on this branch, not merged to `main` and not owner-approved (AC-07). No V1 compatibility or fallback is provided.
 
 ## Method
 
@@ -14,7 +14,7 @@ description: Find root causes with evidence, and prefer deterministic guards for
 3. **Fix the cause once**, add a regression test, and verify the fix on the tree about to be handed over.
 4. **Prefer a deterministic guard for repeated mechanical errors** — malformed entries, stale counts, claimed-but-unapplied edits — rather than repeated prompting or another round of delegation (aligns with #33). A deterministic guard is a small native check with a demonstrated need, not a new framework.
 5. Do not equate every error with insufficient model capability, and do not add a rule, ledger entry or plan revision for every defect. Address the root cause, keep the correction bounded, and escalate recurring blockers with evidence.
-6. Record findings through the shared [delegation/report contract](../workflow.md#one-delegationreport-contract); never silently discard a finding.
+6. Record findings through the shared [delegation/report contract](../../docs/workflow-v2/workflow.md#one-delegationreport-contract); never silently discard a finding.
 
 ## Boundaries
 

@@ -5,7 +5,7 @@ description: Draw out intent, get human sign-off, and write one versioned right-
 
 # Planning
 
-> Adapted from Superpowers `v7.0.2` skills `brainstorming` and `writing-plans` (MIT — see [THIRD-PARTY-NOTICE.md](THIRD-PARTY-NOTICE.md)). Proposal, not active configuration.
+> Adapted from Superpowers `v7.0.2` skills `brainstorming` and `writing-plans` (MIT — see [THIRD-PARTY-NOTICE.md](THIRD-PARTY-NOTICE.md)). Native V2 project-local skill definition in `.opencode/skills/`; proposed configuration on this branch, not merged to `main` and not owner-approved (AC-07). No V1 compatibility or fallback is provided.
 
 ## Method
 
@@ -18,7 +18,7 @@ description: Draw out intent, get human sign-off, and write one versioned right-
 
 ## Boundaries
 
-- Reports use the shared [delegation/report contract](../workflow.md#one-delegationreport-contract); do not duplicate it here.
+- Reports use the shared [delegation/report contract](../../docs/workflow-v2/workflow.md#one-delegationreport-contract); do not duplicate it here.
 - The Planner writes plan and ADR-proposal documents only. It does not implement, test, commit, merge or approve its own plan.
 - Dropped from upstream: the "2–5 minute tasks with complete code" default (a rigid quota) and any assumption that a plan is approved by virtue of being written.
 

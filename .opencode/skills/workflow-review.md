@@ -5,7 +5,7 @@ description: Independent plan and code review against the original issue, with s
 
 # Review
 
-> Adapted from Superpowers `v7.0.2` skills `requesting-code-review` and `receiving-code-review` (MIT — see [THIRD-PARTY-NOTICE.md](THIRD-PARTY-NOTICE.md)). Proposal, not active configuration.
+> Adapted from Superpowers `v7.0.2` skills `requesting-code-review` and `receiving-code-review` (MIT — see [THIRD-PARTY-NOTICE.md](THIRD-PARTY-NOTICE.md)). Native V2 project-local skill definition in `.opencode/skills/`; proposed configuration on this branch, not merged to `main` and not owner-approved (AC-07). No V1 compatibility or fallback is provided.
 
 ## Method
 
@@ -15,8 +15,8 @@ description: Independent plan and code review against the original issue, with s
 4. **Never pre-judge.** Do not instruct a reviewer to ignore, downgrade or avoid flagging something. If a finding looks like a false positive, let it be raised and adjudicate it with evidence in the review loop.
 5. Check completeness: omitted required criteria, missing required reports, stale or contradictory evidence, and evidence bound to the wrong issue/task/artifact are findings. Optional gaps stay visible without automatically blocking.
 6. Verify that evidence matches the claim: distinguish executed checks (outcome, exit status, artifact binding) from command strings, contributor assertions and documentation references. Schema validity is not authenticity.
-7. After each fix round, run a **scoped re-review** of the changed scope; do not re-review untouched code. Fix loops are bounded by [delegation.md](delegation.md).
-8. Include constructive feedback on the plan, delegation and instructions through the shared [delegation/report contract](../workflow.md#one-delegationreport-contract).
+7. After each fix round, run a **scoped re-review** of the changed scope; do not re-review untouched code. Fix loops are bounded by [delegation.md](workflow-delegation.md).
+8. Include constructive feedback on the plan, delegation and instructions through the shared [delegation/report contract](../../docs/workflow-v2/workflow.md#one-delegationreport-contract).
 
 ## Boundaries
 

@@ -20,9 +20,9 @@ Related but out of scope for this evaluation: #33 (bounded recovery), #34 (evide
 - All 24 findings carry an "agreed in principle, pending implementation and independent verification" status; none is a named-human review attestation.
 - Superpowers is at release `v7.0.2` (commit `22f0b463e7a5e579904dd6211a520321035526f7`, 2026-11-03) and is MIT licensed.
 
-**Historical claims treated as claims, not re-proven here.** That the first attempt "did not reach merge readiness" is consistent with PR #32 being closed **unmerged** and the status comment above. The retrospective's counts and its account of why the attempt stalled are not independently re-derived; they are used only as lessons. Where the retrospective contradicts agreed governance (e.g. a single readiness boolean, a mandatory validator), #38 and the agreed F-01/F-09 decisions govern.
+**Historical claims treated as claims, not re-proven here.** That the first attempt "did not reach merge readiness" is consistent with PR #32 being closed **unmerged** and the status comment above. The retrospective's counts and its account of why the attempt stalled are not independently re-derived; they are used only as lessons. Where the retrospective contradicts agreed governance (e.g. a single readiness boolean, a mandatory validator), #38 and the agreed PR #32 F-01/F-09 decisions govern.
 
-**Unresolved decisions.** `OD-ROLE` (per-role tool/MCP lockdown), `OD-BRANCH` (branch protection), `OD-ADR-LIVE` (live ADR baseline), `OD-PR-INVENTORY` (baseline/proposal inventory), `OD-SCOPE-R3` (Revision 5 scope); and the accepted-ADR baseline versus open-PR proposals. The owner has since closed PR #32 unmerged and #33/#34/#36/#37 as `not_planned`; that resolves the *disposition of those items* but **not** the `OD-*` decisions, #30's criteria or #35. #30 and #35 remain open; none of the above is resolved by this document. Note also that `main` currently has no branch protection configured (observed 2026-11-29), so `OD-BRANCH` is an open, owner-owned change. This assessment is the evaluator's reconciliation, **not an owner-approved decision (F-06)**; effective permissions on `v2.4.1` are unverified and legacy configuration syntax alone does not establish a defect (F-03).
+**Unresolved decisions.** `OD-ROLE` (per-role tool/MCP lockdown), `OD-BRANCH` (branch protection), `OD-ADR-LIVE` (live ADR baseline), `OD-PR-INVENTORY` (baseline/proposal inventory), `OD-SCOPE-R3` (Revision 5 scope); and the accepted-ADR baseline versus open-PR proposals. The owner has since closed PR #32 unmerged and #33/#34/#36/#37 as `not_planned`; that resolves the *disposition of those items* but **not** the `OD-*` decisions, #30's criteria or #35. #30 and #35 remain open; none of the above is resolved by this document. Note also that `main` currently has no branch protection configured (observed 2026-11-29), so `OD-BRANCH` is an open, owner-owned change. This assessment is the evaluator's reconciliation, **not an owner-approved decision (review F-06)**; effective permissions on `v2.4.1` are unverified and legacy configuration syntax alone does not establish a defect (review F-03).
 
 ## The lessons applied here
 
@@ -33,8 +33,8 @@ Related but out of scope for this evaluation: #33 (bounded recovery), #34 (evide
 | Independent evidence | Observed GitHub/CI/PR evidence is separated from contributor reports and unknowns; agent-generated comments are distinguished from human review. |
 | Avoid complexity feedback | Each defect is corrected at its cause once; no new rule, ledger entry or plan revision is added per defect. |
 | Keep governance achievable | `pr_ready` (a PR can be published) is separated from `merge_ready` (a PR may be merged), with no circular dependency. |
-| Respect configuration and privacy | **No plugin install, by owner direction / recommended design** — selected Superpowers methods are adapted into versioned in-repo skills instead; no configuration change of any kind is needed. The evaluation does **not** claim that a plugin install must edit personal configuration: OpenCode supports project-local `opencode.json` (F-11). No model/provider override, no silent fallback. |
-| Control scope | This directory is 23 files / 1,278 lines (including 7 adapted skills); #33/#34/#36 were closed `not_planned` by the owner and #35 remains open — none is duplicated here. |
+| Respect configuration and privacy | **No plugin install, by owner direction / recommended design** — selected Superpowers methods are adapted into native V2 project-local definitions under `.opencode/`. No **plugin** configuration and no **personal/global** configuration was edited; the deliverable itself is proposed V2 configuration. The evaluation does **not** claim that a plugin install must edit personal configuration: OpenCode supports project-local `opencode.json` (review F-11). No model/provider override, no silent fallback, **no V1 fallback**. |
+| Control scope | The deliverable is 23 markdown files / 1,329 lines across `docs/workflow-v2/` (8) and `.opencode/` (15: 7 agents, 7 skills, 1 notice); #33/#34/#36 were closed `not_planned` by the owner and #35 remains open — none is duplicated here. |
 
 ## Reuse / Adapt / Build / Drop assessment
 
@@ -47,11 +47,11 @@ Retained unchanged: the seven role responsibilities from #38; human authority ov
 | Existing mechanism | v2 form |
 | --- | --- |
 | 292-line feedback contract + 487-line development workflow + 170-line `AGENTS.md` | One [concise delegation/report contract](workflow.md#one-delegationreport-contract) and one workflow document; shared procedures are referenced, not copied into seven prompts. |
-| Six `.opencode/agents/*.md` prompts + 290-line `opencode.jsonc` permission matrices | Seven concise prompts in [agents/](agents/) plus a single [proposed permission matrix](governance-and-evidence.md#proposed-permission-matrix-ac-04). Each prompt stays within the flexible 100-line guideline. |
+| Six `.opencode/agents/*.md` prompts + 290-line `opencode.jsonc` permission matrices | Seven concise prompts in [agents/](../../.opencode/agents/) plus a single [proposed permission matrix](governance-and-evidence.md#proposed-permission-matrix-ac-04). Each prompt stays within the flexible 100-line guideline. |
 | Hand-maintained 961-line ledger and structural coverage tables | The GitHub issue/PR is the authoritative inventory; coverage is recorded once in the PR description, with stable criterion IDs. |
 | Plan-section SHA bookkeeping and a frozen reviewed artifact | One versioned plan document in the PR; material changes are recorded in the PR and trigger affected independent review. |
-| `release_ready`, `ci`/`all` modes, a separate live release record | Two PR-scoped gates, `pr_ready` and `merge_ready`; software release is out of scope (F-01). |
-| Superpowers `v7.0.2` skills (installed via the git-backed plugin) | **Take the content, not the plugin:** seven concise, adapted, versioned files in [skills/](skills/) with MIT attribution, covering the seven areas named in #38. Conflicting assumptions (explicit model selection, local merge, "rulings", plan-scoped review) are removed — see [superpowers-evaluation.md](superpowers-evaluation.md). |
+| `release_ready`, `ci`/`all` modes, a separate live release record | Two PR-scoped gates, `pr_ready` and `merge_ready`; software release is out of scope (PR #32 F-01). |
+| Superpowers `v7.0.2` skills (installed via the git-backed plugin) | **Take the content, not the plugin:** seven concise, adapted, versioned files in [skills/](../../.opencode/skills/) with MIT attribution, covering the seven areas named in #38. Conflicting assumptions (explicit model selection, local merge, "rulings", plan-scoped review) are removed — see [superpowers-evaluation.md](superpowers-evaluation.md). |
 
 ### Build — the minimal new artifacts
 
@@ -68,7 +68,7 @@ These are **proposals**, listed so that no requirement is silently discarded. Th
 - `opencode.jsonc`'s per-command push allowlist matrices and mutation-tested deny samples.
 - Fixed numerical quotas (role count, AC count, file/test/rule/ADR counts, readiness-formula size) as quality proxies — a #38 non-goal.
 
-This is a reduction from 76 reviewed paths and +13,604 lines to 23 files / 1,278 lines, including seven adapted skills. It is not a claim that #30's requirements were wrong; it is a claim that their first *implementation* carried assurance machinery disproportionate to the outcome.
+This is a reduction from 76 reviewed paths and +13,604 lines to 23 files / 1,329 lines across `docs/workflow-v2/` and `.opencode/`, including seven adapted skills. It is not a claim that #30's requirements were wrong; it is a claim that their first *implementation* carried assurance machinery disproportionate to the outcome.
 
 ### Defer — explicitly, not omitted
 
@@ -78,7 +78,7 @@ This is a reduction from 76 reviewed paths and +13,604 lines to 23 files / 1,278
 
 ## F-01–F-24 disposition traceability
 
-No agreed finding is dropped silently. "Keep" preserves the principle in the v2 design; "Adapt" changes the mechanism; "Defer" points to a named follow-up; "Drop" removes only the bespoke mechanism while the principle is kept by other means.
+No **PR #32** agreed finding is dropped silently; every `F-xx` token in this table belongs to that set. "Keep" preserves the principle in the v2 design; "Adapt" changes the mechanism; "Defer" points to a named follow-up; "Drop" removes only the bespoke mechanism while the principle is kept by other means.
 
 | Finding | Disposition | Where in v2 |
 | --- | --- | --- |
