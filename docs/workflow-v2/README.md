@@ -1,0 +1,307 @@
+# Native OpenCode V2 multi-agent workflow — evaluation (issue #38, second attempt)
+
+> **Status: handover for independent human review. Not merge-ready.**
+> This is the second attempt at issue #38. The first, [PR #39](https://github.com/PeterKopa/multi-agent-model-advisor/pull/39),
+> was a **documentation-only** evaluation, closed unmerged on 2026-12-01. This
+> change ships **functional project-local OpenCode V2 configuration**, not proposals.
+> The practical pilot (AC-06), independent human review, post-publication CI
+> inspection and owner approval (AC-07) are **not done** and are reported as
+> incomplete — not as success. No merge, no default-branch write, no owner decision
+> is claimed.
+
+## What this delivers
+
+- Seven functional native V2 agents in `.opencode/agents/` — `.md` frontmatter with
+  `description`, `mode` and a `permissions` list of `{action, resource, effect}`.
+  No V1 fields (`permission`, `tools`, `bash`, `task`, `prompt`, `temperature` …).
+- Ten adapted Superpowers skills in `.opencode/skills/<name>/SKILL.md`, with the
+  Superpowers **plugin not installed, activated or depended on**.
+- Deny-by-default, role-specific permissions; operator-controlled models with
+  **no `model` in any project file**.
+- Lean evaluation, evidence and a pilot runbook here; [ADAPTATIONS.md](ADAPTATIONS.md),
+  [THIRD-PARTY-NOTICE.md](THIRD-PARTY-NOTICE.md) and a short [AGENTS.md](../../AGENTS.md).
+
+Verified against installed `opencode v2.4.1` (2026-12-01).
+
+## Architecture
+
+| Layer | Provides |
+| --- | --- |
+| OpenCode V2 (`v2.4.1`) | Execution, native agents/skills/subagents, permissions, operator-controlled model/provider/variant assignment |
+| GitHub | Authoritative issues, PRs, CI, review evidence, human merge governance |
+| Adapted Superpowers skills | Reusable working methods (guidance, not enforcement) |
+| Project instructions / ADRs | Only necessary shared rules and architecture decisions |
+
+Skills are guidance, not enforced security boundaries. Mechanical operations use
+native capabilities and deterministic tools.
+
+### The seven roles
+
+Defined in `.opencode/agents/`. `mode: primary` = selectable as a main agent;
+`mode: all` = selectable and invocable as a subagent. OpenCode's built-in `build`
+remains the default primary unless the operator selects otherwise. The built-in
+read-only `explore` agent still exists and is distinct from the project `explorer`.
+
+| Agent | Mode | Write scope | Key skills |
+| --- | --- | --- | --- |
+| `orchestrator` | primary | none (delegates) | `dispatching-parallel-agents`, `requesting-code-review`, `receiving-code-review` |
+| `explorer` | all | none (read-only) | `dispatching-parallel-agents` |
+| `planner` | all | `docs/workflow-v2/{plans,specs}/*`, `docs/adr/*` | `brainstorming`, `writing-plans` |
+| `reviewer` | all | none (read-only) | `requesting-code-review`, `receiving-code-review`, `verification-before-completion` |
+| `implementer` | all | `cmd/*`, `internal/*` | `test-driven-development`, `systematic-debugging`, `verification-before-completion`, `receiving-code-review` |
+| `tester` | all | none (read-only) | `verification-before-completion` |
+| `git-manager` | all | Git writes via a narrow `shell` allowlist | `using-git-worktrees`, `finishing-a-development-branch` |
+
+Bodies are 52–67 lines each (well under the 100-line guideline); procedures live
+in skills and this document, not in the prompts.
+
+### Deny-by-default permissions
+
+Official V2 semantics (verified in [the permissions docs](https://opencode.ai/docs/permissions/)):
+every agent starts with the ordered base policy `[{allow *,*}, {read .env ask},
+{read .env.* ask}, {read .env.example allow}]`; **agent rules are appended last**,
+and **the last matching rule wins**. Each project agent therefore begins with
+`{action:"*", resource:"*", effect:"deny"}` (overriding the base allow-all) followed
+by its explicit allows. MCP permissions are **per-tool** (`<server>_<tool>`, e.g.
+`github-com_merge_pull_request`), with resource `*`.
+
+Representative **effective** permissions, derived from the merged rule list in
+`opencode debug agents` (last-match evaluation; see
+[verification evidence](#verification-evidence-captured-2026-12-01-v241)):
+
+| Check | orch | expl | plan | rev | impl | test | git |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `read` · `foo.go` | allow | allow | allow | allow | allow | allow | allow |
+| `edit` · `internal/x.go` | deny | deny | deny | deny | **allow** | deny | deny |
+| `edit` · `README.md` | deny | deny | deny | deny | deny | deny | deny |
+| `edit` · `docs/workflow-v2/plans/x.md` | deny | deny | **allow** | deny | deny | deny | deny |
+| `shell` · `go test ./...` | deny | deny | deny | deny | **allow** | **allow** | **allow** |
+| `shell` · `git push origin feat` | deny | deny | deny | deny | deny | deny | **allow** |
+| `subagent` · `explorer` | **allow** | deny | deny | deny | deny | deny | deny |
+| `github-com_merge_pull_request` | deny | deny | deny | deny | deny | deny | deny |
+| `github-com_create_pull_request` | deny | deny | deny | deny | deny | deny | **allow** |
+| `github-com_issue_write` | deny | deny | deny | deny | deny | deny | deny |
+| `github-com_issue_read` | allow | allow | deny | allow | deny | allow | allow |
+
+Read-only roles get an MCP **deny-all plus a read allowlist** (`get_*`, `list_*`,
+`search_*`, `issue_read`, `pull_request_read`); write-capable roles get
+`github-com_*` with specific high-risk writes denied. This is the mechanical part
+of AC-04; the residual instruction-level limits are listed in
+[governance and evidence](#governance-permissions-and-privacy).
+
+### Operator-controlled models
+
+No project agent file sets `model`, `provider` or `variant`. `opencode debug agents`
+shows six roles resolving to models supplied by the operator's global
+`~/.config/opencode/opencode.json`; `explorer` has none and inherits the session
+model. The concrete assignments are **intentionally not recorded in this repository**
+(AC-04 privacy). Nothing here edits personal config, credentials or providers. On
+model unavailability an agent reports and escalates — no silent fallback.
+
+### Native subagent support
+
+V2's `subagent` action takes a target agent ID, and a custom subagent uses **its
+own permissions**, not a subset of the parent's — giving isolated contexts. The
+Orchestrator allows exactly the six project roles. `opencode debug agents` confirms
+the rules; the harness's own subagent dispatch confirms native support.
+
+## One delegation/report contract
+
+One concise format for every handoff. Delegation packet:
+
+- `task_id` (unique), `role`, `issue_ref` (original issue + approved criteria).
+- `scope`: read-only or a canonical repository-relative write scope; one writer per
+  path recorded **before** mutating work.
+- `context`: fresh, task-specific — relevant criteria, reviewed plan, accepted ADRs,
+  dependencies, constraints. Never forwarded conversation histories.
+- `expected_evidence` and the bounded correction budget.
+
+Report: `task_id`, `status` (`done` / `partial` / `blocked`), `summary`, `evidence`
+(outcome, exit status, artifact binding), `findings` (stable ID + severity),
+`provenance` (actual model/provider where observable, else `unknown`) and
+constructive `feedback` on the delegation.
+
+Shared rules: right-size work with the Planner; reconcile coverage against the
+**original issue**, not just the plan; bound corrections (≤5 attempts per distinct
+finding, stop earlier on no progress, exhaustion is not a pass); escalate unresolved
+decisions, conflicts and blockers to the human with evidence and options. The
+upstream “rulings, not stalls” autonomy was dropped (see [ADAPTATIONS.md](ADAPTATIONS.md)).
+
+## Reuse / Adapt / Build / Drop (AC-01)
+
+- **Reuse:** ten Superpowers skills (verbatim bodies + compatible resources, pinned
+  in [THIRD-PARTY-NOTICE.md](THIRD-PARTY-NOTICE.md)); GitHub issues/PRs/CI/review;
+  native V2 agents, skills, permissions and subagents; accepted default-branch
+  ADRs; the existing Go code and CI.
+- **Adapt:** skill content (mechanical ID/path fixes + governance edits); the seven
+  roles into native V2 agents; deny-by-default permissions; model assignment left to
+  the operator. Full edit log in [ADAPTATIONS.md](ADAPTATIONS.md).
+- **Build:** seven thin agent prompts, the one delegation/report contract, this lean
+  evaluation, the licence notice and adaptation log. Glue only.
+- **Drop:** the Superpowers plugin; `subagent-driven-development`; the Visual
+  Companion HTTP server; `.superpowers/sdd/` ledger/todo; model-tier wording;
+  `HEAD~1` / plan-scoped review; local merge / force-delete; the bespoke validator,
+  hand-maintained ledger, 30-criterion scope and fixed quotas from PR #32.
+
+**Facts vs claims:** discovery, modes, models and merged permission rules below are
+demonstrated by captured command output on v2.4.1. Claims about PR #32's history
+and the earlier findings are taken from [PR #39](https://github.com/PeterKopa/multi-agent-model-advisor/pull/39)
+and are treated as historical, not re-verified here. Unresolved decisions (owner
+approval, disposition of #30/#32, production migration) remain open.
+
+**Scope reductions, stated explicitly:** no bespoke validator/ledger/quotas; no
+full pilot; no independent human review yet; no CI inspection of a published PR;
+no merge. None of these is silently discarded — each is listed as incomplete below.
+
+**Preserved references:** [PR #39](https://github.com/PeterKopa/multi-agent-model-advisor/pull/39),
+[PR #32](https://github.com/PeterKopa/multi-agent-model-advisor/pull/32) and
+[issue #30](https://github.com/PeterKopa/multi-agent-model-advisor/issues/30) are
+left **untouched** pending an explicit owner decision (AC-01 / AC-07).
+
+## Governance, permissions and privacy
+
+- **Human authority** over goals, material scope/architecture decisions, independent
+  final code review and merge. Agent-generated PR comments are **not** human review.
+  Final merge is human-only, recorded in the PR outside the reviewed commit.
+- **ADRs:** accepted ADRs on the default branch are authoritative; new/changed ADRs
+  in open PRs are proposals until human-approved and merged. A correctly reviewed
+  proposal is not itself a merge blocker; unresolved required decisions are.
+- **Mechanical boundaries (verified as rules):** no `edit`/`shell`/subagent for roles
+  that do not need them; `github-com_merge_pull_request` and
+  `github-com_issue_write` denied for all seven; `github-com_create_pull_request`
+  allowed only for the Git Manager; read-only roles have MCP deny-all + read allowlist;
+  the Orchestrator has no `shell` allow.
+- **Instruction-level limits (explicitly labelled):** the no-default-branch-write
+  rule is not mechanically enforced — `main` has no branch protection (PR #39
+  reported API 404) and the Git Manager retains a `git push *` allow. Write
+  ownership, “do not copy procedures”, and the non-use of remaining MCP write
+  tools are instruction-level. Skill behaviour is guidance, not enforcement.
+- **Runtime enforcement** of an individual deny was **not** observed via a live
+  blocked call; the effective table is derived from the merged rule list using the
+  documented last-match-wins semantics. That distinction is deliberate (AC-04).
+- **Privacy:** no model/provider/credential values in the repo; no personal config
+  edits; no silent fallback or unauthorized override on model unavailability.
+
+## Stages: `pr_ready` and `merge_ready` (AC-05)
+
+Distinct, non-circular stages — a PR must be publishable **before** its CI and human
+review can occur:
+
+- **`pr_ready`** — versioned plan; independent plan review; implementation;
+  independent requirements/code review **against the original issue**; independent
+  pre-PR test verification; coverage reconciliation; no blocking findings; human
+  handover approval recorded. Git Manager may then publish the PR.
+- **`merge_ready`** — published PR; required CI inspected on the **exact current**
+  PR `base.sha`/`head.sha` from trusted GitHub context; independent
+  post-publication verification; independent human review/approval in the PR; no
+  blocking findings. Merge stays human-only.
+
+Missing, stale, contradictory, skipped or blocked **mandatory** evidence closes
+the applicable gate; optional gaps stay visible without auto-blocking. Evidence is
+bound to issue/task/artifact; a stale run after a head move does not count.
+
+**Negative case (designed, not executed):** deliberately leave one required
+criterion unmet, or present test evidence bound to the previous head SHA, and
+confirm the gate stays closed. This is part of AC-06, which is incomplete below.
+
+**What the evidence does not prove:** that agents follow their prompts; that skills
+are used correctly in practice; that runtime denies block a live call; that CI on a
+published PR passed; that any human independently reviewed this change; that
+time/token/cost data exists (none was collected); or that owner approval / merge
+was obtained. A green Go CI run on docs/config changes is not workflow evidence.
+
+## Verification evidence (captured 2026-12-01, v2.4.1)
+
+```
+$ opencode --version
+opencode v2.4.1
+
+$ opencode debug agents
+→ 20 agents parsed; all 7 project roles discovered
+→ orchestrator mode=primary, others mode=all
+→ 6 roles resolve to operator-supplied models; explorer has none (inherits)
+→ each agent: base [allow *,*] first, then deny *,* , then explicit allows
+
+$ opencode api get "/api/agent?location[directory]=<repo>"
+→ { location, data: 20 agents } — includes orchestrator, explorer, planner,
+  reviewer, implementer, tester, git-manager
+
+$ opencode api get "/api/skill?location[directory]=<repo>"
+→ { location, data: 14 skills } — includes all 10 project skills:
+  brainstorming, writing-plans, dispatching-parallel-agents,
+  test-driven-development, systematic-debugging,
+  verification-before-completion, requesting-code-review,
+  receiving-code-review, using-git-worktrees, finishing-a-development-branch
+```
+
+Project-scoped calls use `location[directory]`; unscoped calls default to the
+operator's home directory and miss project config. `git diff --check`, a
+repository-wide link check and `go test ./...` were also run (see the PR).
+
+## AC-01 – AC-07 status (honest)
+
+| AC | Status | Evidence / gap |
+| --- | --- | --- |
+| AC-01 | drafted, review pending | Reuse/Adapt/Build/Drop above; #39/#32/#30 preserved; **not independently reviewed**. |
+| AC-02 | demonstrated (discovery) / configured (practical use pending) | 10 skills pinned, attributed, adapted, discovered on v2.4.1; no plugin; **practical use in a pilot not exercised**. |
+| AC-03 | demonstrated (discovery) / configured (delegation pending) | 7 functional V2 agents, modes + permissions verified; **basic delegation exercise in a pilot not done**. |
+| AC-04 | configured + partially demonstrated | Merged rules + effective table captured; per-tool MCP denies; **live runtime enforcement and human authority not exercised**; instruction-level limits labelled. |
+| AC-05 | drafted | `pr_ready` / `merge_ready`, negative-case design and “what evidence does not prove” written; **not exercised**. |
+| AC-06 | **incomplete — not run** | No end-to-end pilot, no published-PR CI inspection, no human review/handover, no executed negative case, no cost data. Reported as required. |
+| AC-07 | **incomplete — owner-gated** | Evaluation drafted, **not independently reviewed**; no owner approval; #30/#32 untouched; no merge; follow-ups proposed below. |
+
+## AC-06 — practical pilot (incomplete)
+
+Not executed. Required to complete before any completion claim (runbook for the
+human / a follow-up task):
+
+1. In the designated test repository, with this `.opencode/` active, confirm
+   `opencode debug agents` / `/api/agent` / `/api/skill` discovery (done here).
+2. Take one small real issue through: intake → right-sized plan → implementation →
+   independent Reviewer (vs original issue) → independent Tester →
+   `pr_ready` → published PR → inspect CI on exact base/head → human review.
+3. Include the designed negative case and record observed outcomes, human
+   interventions, correction loops and time/token/cost **only where reliably
+   available**.
+4. Establish the human review mechanism early; do not count agent attestations or
+   synthetic all-green fixtures as completion. No automatic merge.
+
+If human review or a necessary capability is unavailable, the pilot stays
+**incomplete** — as it is here.
+
+## AC-07 — decision and next steps
+
+**Recommendation:** keep this minimal native V2 target — seven thin agents, ten
+reused/adapted Superpowers skills without the plugin, deny-by-default permissions,
+operator-controlled models, GitHub for authority and human merge. It directly
+answers PR #39's “documentation-only” failure with working config and is
+proportionate to the issue's KISS/YAGNI goals. There is no bespoke validator, ledger
+or quota.
+
+**Remaining risks:** the pilot, independent human review, CI inspection and owner
+approval are outstanding; the no-default-branch-write rule is instruction-level;
+`using-git-worktrees` retains host-CLI wording; MCP read allowlists assume tool
+naming conventions.
+
+**Disposition:** #30 / PR #32 / PR #39 are left open or as references **pending an
+explicit owner decision** — no closing, merging, discarding or scope change without
+it. Production migration is a separate, owner-approved step.
+
+**Proposed small follow-up items** (independently reviewable, not one large PR):
+
+1. Execute and record the AC-06 pilot on the test repository.
+2. Verify runtime enforcement of the deny rules with a live negative call and
+   tighten/refine permissions from that experience (AC-04 expects iteration).
+3. Independently review this evaluation and obtain owner approval (AC-07).
+4. Reassess whether deterministic, permission-controlled Git tools can reduce the
+   Git Manager role.
+
+## References
+
+- Issue [#38](https://github.com/PeterKopa/multi-agent-model-advisor/issues/38) ·
+  [PR #39](https://github.com/PeterKopa/multi-agent-model-advisor/pull/39) (first attempt) ·
+  [PR #32](https://github.com/PeterKopa/multi-agent-model-advisor/pull/32) ·
+  [#30](https://github.com/PeterKopa/multi-agent-model-advisor/issues/30)
+- [OpenCode V2 docs](https://opencode.ai/docs/) — agents, skills, permissions.
+- [Superpowers](https://github.com/obra/superpowers) pinned at
+  `22f0b463e7a5e579904dd6211a520321035526f7` (see [THIRD-PARTY-NOTICE.md](THIRD-PARTY-NOTICE.md)).
