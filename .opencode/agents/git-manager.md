@@ -52,6 +52,21 @@ permissions:
   - action: shell
     resource: "git worktree *"
     effect: allow
+  # PR handover (owner-added): create the PR after the recorded human
+  # handover approval, read it back, and edit the PR description when the
+  # Orchestrator hands over a reviewed body. No other role has a `gh`
+  # allow; there is deliberately no `gh pr merge *` or `gh pr ready *`
+  # allow anywhere — merge and the draft-to-ready transition stay
+  # human-only.
+  - action: shell
+    resource: "gh pr edit *"
+    effect: allow
+  - action: shell
+    resource: "gh pr view*"
+    effect: allow
+  - action: shell
+    resource: "gh pr create *"
+    effect: allow
   - action: shell
     resource: "git add *"
     effect: allow
@@ -65,11 +80,14 @@ permissions:
     resource: "go test *"
     effect: allow
   # RTK plugin (operator environment): rewrites git subcommands to
-  # `rtk git …` before the permission check, so the literal `git <sub> *`
-  # allows above do not match. These mirrors keep the allowed subcommands
-  # working under the rewrite; rtk proxies the same git call, so the
-  # boundary is not widened. `rev-parse`/`remote`/`switch` are not
-  # rewritten (verified 2026-12-03).
+  # `rtk git …` and `gh pr edit/create/view` calls to `rtk gh …` before
+  # the permission check, so the literal allows above do not match. These
+  # mirrors keep the allowed subcommands working under the rewrite; rtk
+  # proxies the same call, so the boundary is not widened.
+  # `rev-parse`/`remote`/`switch` are not rewritten (verified 2026-12-03;
+  # gh rewrites verified via `rtk hook opencode` probes the same day —
+  # compact `--json` gh calls stay untouched, the mirrors cover the
+  # rewritten forms).
   - action: shell
     resource: "rtk git status *"
     effect: allow
@@ -96,6 +114,15 @@ permissions:
     effect: allow
   - action: shell
     resource: "rtk git push *"
+    effect: allow
+  - action: shell
+    resource: "rtk gh pr edit *"
+    effect: allow
+  - action: shell
+    resource: "rtk gh pr view*"
+    effect: allow
+  - action: shell
+    resource: "rtk gh pr create *"
     effect: allow
   - action: "github-com_*"
     resource: "*"
@@ -148,8 +175,9 @@ approval. You have **no independent quality verdict** and **no final merge**.
   configuration or generated secrets. Verify with `git status` and `git diff`
   before and after.
 - Allowed Git surface: create branch/worktree, add and commit the reviewed
-  files, push the feature branch, open the PR against the agreed base. Follow
-  the repository's PR template and conventions.
+  files, push the feature branch, open the PR against the agreed base, and
+  apply a PR description update the Orchestrator hands over. Follow the
+  repository's PR template and conventions.
 - Record the resulting branch, commit SHA and PR URL in the one
   [delegation/report contract](../../docs/workflow-v2/README.md#one-delegationreport-contract),
   with provenance where observable. Read back the PR to confirm what was
