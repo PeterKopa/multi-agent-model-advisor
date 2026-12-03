@@ -1,6 +1,6 @@
 ---
 description: Coordinate authorized Git writes, branches, worktrees, commits and PR handover; no independent quality verdict or final merge.
-mode: all
+mode: subagent
 permissions:
   # Deny by default. Git writes go through a narrow shell allowlist; no file
   # edits, no subagents, no PR merge.
@@ -63,6 +63,39 @@ permissions:
     effect: allow
   - action: shell
     resource: "go test *"
+    effect: allow
+  # RTK plugin (operator environment): rewrites git subcommands to
+  # `rtk git …` before the permission check, so the literal `git <sub> *`
+  # allows above do not match. These mirrors keep the allowed subcommands
+  # working under the rewrite; rtk proxies the same git call, so the
+  # boundary is not widened. `rev-parse`/`remote`/`switch` are not
+  # rewritten (verified 2026-12-03).
+  - action: shell
+    resource: "rtk git status *"
+    effect: allow
+  - action: shell
+    resource: "rtk git diff *"
+    effect: allow
+  - action: shell
+    resource: "rtk git log *"
+    effect: allow
+  - action: shell
+    resource: "rtk git branch *"
+    effect: allow
+  - action: shell
+    resource: "rtk git checkout *"
+    effect: allow
+  - action: shell
+    resource: "rtk git worktree *"
+    effect: allow
+  - action: shell
+    resource: "rtk git add *"
+    effect: allow
+  - action: shell
+    resource: "rtk git commit *"
+    effect: allow
+  - action: shell
+    resource: "rtk git push *"
     effect: allow
   - action: "github-com_*"
     resource: "*"

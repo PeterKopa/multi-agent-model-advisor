@@ -4,15 +4,16 @@ This repository ships a **functional, project-local** OpenCode V2 workflow (issu
 #38, second attempt). Prefer native capabilities and proven methods; keep changes
 small, cohesive and verifiable.
 
-- Seven roles: `.opencode/agents/` — `orchestrator`, `explorer`, `planner`,
-  `reviewer`, `implementer`, `tester`, `git-manager`.
+- Six roles: `.opencode/agents/` — `orchestrator` (`mode: primary`), `planner`,
+  `reviewer`, `implementer`, `tester`, `git-manager` (all `mode: subagent`);
+  discovery delegates to the built-in read-only `explore` agent.
 - Ten adapted Superpowers skills: `.opencode/skills/<name>/SKILL.md` (MIT, no
   plugin). Load by plain ID (`@<id>`), never a `superpowers:*` namespace.
 - Workflow, evaluation, evidence and pilot runbook: `docs/workflow-v2/README.md`.
 - Adaptation log and licence: `docs/workflow-v2/ADAPTATIONS.md`,
   `docs/workflow-v2/THIRD-PARTY-NOTICE.md`.
 
-Use roles as needed, not as a mandatory seven-step sequence. One Orchestrator is
+Use roles as needed, not as a mandatory sequence. One Orchestrator is
 accountable per issue; the independent Reviewer, independent Tester and human
 final review are never skipped.
 

@@ -44,9 +44,10 @@ permissions:
   - action: skill
     resource: receiving-code-review
     effect: allow
-  # Delegation: only the six project roles, never arbitrary agents.
+  # Delegation: only the five project roles plus the built-in read-only
+  # explore agent, never arbitrary agents.
   - action: subagent
-    resource: explorer
+    resource: explore
     effect: allow
   - action: subagent
     resource: planner
@@ -104,7 +105,7 @@ issue, not just the plan.
   proposal is not itself a blocker.
 - Delegate with fresh, task-specific context using the one
   [delegation/report contract](../../docs/workflow-v2/README.md#one-delegationreport-contract).
-  Invoke roles as needed; a trivial change may skip the Explorer, but the
+  Invoke roles as needed; a trivial change may skip the Explore, but the
   independent Reviewer, independent Tester and human final review are never
   skipped.
 - Record one writer per path (owner, task, canonical repository-relative write
@@ -122,7 +123,7 @@ issue, not just the plan.
 ## Interfaces
 
 - Receives: the issue, accepted default-branch ADRs, human decisions.
-- Delegates to: Explorer, Planner, Reviewer, Implementer, Tester, Git Manager.
+- Delegates to: Explore, Planner, Reviewer, Implementer, Tester, Git Manager.
 - Produces: delegation packets, the coverage record, `pr_ready` /
   `merge_ready` reconciliation and escalation notes.
 

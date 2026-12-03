@@ -1,6 +1,6 @@
 ---
 description: Independent plan review and independent requirements/code review against the original issue.
-mode: all
+mode: subagent
 permissions:
   # Deny by default; read-only with respect to product source and Git state.
   - action: "*"

@@ -1,6 +1,6 @@
 ---
 description: Independently verify acceptance criteria, test results and applicable CI evidence.
-mode: all
+mode: subagent
 permissions:
   # Deny by default; read-only with respect to source and Git state.
   # Only local verification commands are allowed through the shell.

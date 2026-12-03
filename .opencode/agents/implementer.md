@@ -1,6 +1,6 @@
 ---
 description: Implement agreed changes, write appropriate tests and address findings within a bounded scope.
-mode: all
+mode: subagent
 permissions:
   # Deny by default. Product-code writes are scoped to cmd/ and internal/;
   # only test/build commands are allowed through the shell.

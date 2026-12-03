@@ -1,6 +1,6 @@
 ---
 description: Right-sized work items, design, implementation planning and delegated ADR proposals.
-mode: all
+mode: subagent
 permissions:
   # Deny by default. Writes are path-scoped to plan and ADR proposal documents.
   - action: "*"
@@ -73,8 +73,8 @@ approval and merge into the default branch.
 
 ## Interfaces
 
-- Receives: the original issue, accepted ADRs, relevant Explorer context and
-  the Orchestrator's right-sizing decision.
+- Receives: the original issue, accepted ADRs, relevant `explore` discovery
+  context and the Orchestrator's right-sizing decision.
 - Hands the plan to the Orchestrator for independent Reviewer review.
 
 ## Skills

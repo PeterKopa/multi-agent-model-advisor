@@ -7,11 +7,11 @@
   `22f0b463e7a5e579904dd6211a520321035526f7`
 - **License:** MIT, `Copyright (c) 2025 Jesse Vincent` — see
   [THIRD-PARTY-NOTICE.md](THIRD-PARTY-NOTICE.md)
-- 39 upstream skill files were reviewed for the seven-role workflow. Eleven
+- 39 upstream skill files were reviewed for the six-role workflow. Eleven
   skills were selected; **ten were installed**, one was dropped.
 - **No plugin.** All files use native V2 discovery at
   `.opencode/skills/<name>/SKILL.md`; verification on `opencode v2.4.1` is in
-  [README.md](README.md#verification-evidence-captured-2026-12-01-v241).
+  [README.md](README.md#verification-evidence-v241).
 
 ## Reuse / Adapt / Build / Drop (skills)
 
@@ -19,7 +19,7 @@
 | --- | --- |
 | **Reuse** (verbatim body + compatible supporting files) | `dispatching-parallel-agents`, `test-driven-development` (+ `writing-good-tests.md`), `systematic-debugging` (+ `root-cause-tracing.md`, `defense-in-depth.md`, `condition-based-waiting.md`, `condition-based-waiting-example.ts`, `find-polluter.sh`), `verification-before-completion`, `receiving-code-review` |
 | **Adapt** (targeted in-place edits) | `brainstorming` (+ `builder-check-prompt.md`), `writing-plans`, `requesting-code-review` (+ `code-reviewer.md`), `using-git-worktrees`, `finishing-a-development-branch` |
-| **Build** (thin glue only) | 7 agent prompts, one delegation/report contract, this evaluation, `THIRD-PARTY-NOTICE.md`, `AGENTS.md` |
+| **Build** (thin glue only) | 6 agent prompts, one delegation/report contract, this evaluation, `THIRD-PARTY-NOTICE.md`, `AGENTS.md` |
 | **Drop** | `subagent-driven-development` (structural conflicts), the brainstorming `visual-companion.md` + `scripts/` server, `.superpowers/sdd/` ledger/todo machinery, model-tier wording, `HEAD~1` / plan-scoped review, local merge / force-delete, the Superpowers plugin |
 
 ## Why `subagent-driven-development` was dropped

@@ -11,7 +11,7 @@
 
 ## What this delivers
 
-- Seven functional native V2 agents in `.opencode/agents/` — `.md` frontmatter with
+- Six functional native V2 agents in `.opencode/agents/` — `.md` frontmatter with
   `description`, `mode` and a `permissions` list of `{action, resource, effect}`.
   No V1 fields (`permission`, `tools`, `bash`, `task`, `prompt`, `temperature` …).
 - Ten adapted Superpowers skills in `.opencode/skills/<name>/SKILL.md`, with the
@@ -21,7 +21,8 @@
 - Lean evaluation, evidence and a pilot runbook here; [ADAPTATIONS.md](ADAPTATIONS.md),
   [THIRD-PARTY-NOTICE.md](THIRD-PARTY-NOTICE.md) and a short [AGENTS.md](../../AGENTS.md).
 
-Verified against installed `opencode v2.4.1` (2026-12-01).
+Verified against installed `opencode v2.4.1` (2026-12-01; evidence re-captured
+2026-12-03 after the explorer→`explore` switch and the `mode: subagent` change).
 
 ## Architecture
 
@@ -35,25 +36,27 @@ Verified against installed `opencode v2.4.1` (2026-12-01).
 Skills are guidance, not enforced security boundaries. Mechanical operations use
 native capabilities and deterministic tools.
 
-### The seven roles
+### The six roles
 
 Defined in `.opencode/agents/`. `mode: primary` = selectable as a main agent;
-`mode: all` = selectable and invocable as a subagent. OpenCode's built-in `build`
-remains the default primary unless the operator selects otherwise. The built-in
-read-only `explore` agent still exists and is distinct from the project `explorer`.
+`mode: subagent` = invocable as a subagent only, not selectable as a main
+agent. OpenCode's built-in `build` remains the default primary unless the
+operator selects otherwise. Discovery is delegated to the built-in read-only
+`explore` agent; there is no project-local explorer role.
 
 | Agent | Mode | Write scope | Key skills |
 | --- | --- | --- | --- |
 | `orchestrator` | primary | none (delegates) | `dispatching-parallel-agents`, `requesting-code-review`, `receiving-code-review` |
-| `explorer` | all | none (read-only) | `dispatching-parallel-agents` |
-| `planner` | all | `docs/workflow-v2/{plans,specs}/*`, `docs/adr/*` | `brainstorming`, `writing-plans` |
-| `reviewer` | all | none (read-only) | `requesting-code-review`, `receiving-code-review`, `verification-before-completion` |
-| `implementer` | all | `cmd/*`, `internal/*` | `test-driven-development`, `systematic-debugging`, `verification-before-completion`, `receiving-code-review` |
-| `tester` | all | none (read-only) | `verification-before-completion` |
-| `git-manager` | all | Git writes via a narrow `shell` allowlist | `using-git-worktrees`, `finishing-a-development-branch` |
+| `planner` | subagent | `docs/workflow-v2/{plans,specs}/*`, `docs/adr/*` | `brainstorming`, `writing-plans` |
+| `reviewer` | subagent | none (read-only) | `requesting-code-review`, `receiving-code-review`, `verification-before-completion` |
+| `implementer` | subagent | `cmd/*`, `internal/*` | `test-driven-development`, `systematic-debugging`, `verification-before-completion`, `receiving-code-review` |
+| `tester` | subagent | none (read-only) | `verification-before-completion` |
+| `git-manager` | subagent | Git writes via a narrow `shell` allowlist | `using-git-worktrees`, `finishing-a-development-branch` |
 
 Bodies are 52–67 lines each (well under the 100-line guideline); procedures live
-in skills and this document, not in the prompts.
+in skills and this document, not in the prompts. The built-in `explore` agent's
+permissions and model resolution are OpenCode's, outside this repository's
+deny-by-default rules.
 
 ### Deny-by-default permissions
 
@@ -67,21 +70,21 @@ by its explicit allows. MCP permissions are **per-tool** (`<server>_<tool>`, e.g
 
 Representative **effective** permissions, derived from the merged rule list in
 `opencode debug agents` (last-match evaluation; see
-[verification evidence](#verification-evidence-captured-2026-12-01-v241)):
+[verification evidence](#verification-evidence-v241)):
 
-| Check | orch | expl | plan | rev | impl | test | git |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `read` · `foo.go` | allow | allow | allow | allow | allow | allow | allow |
-| `edit` · `internal/x.go` | deny | deny | deny | deny | **allow** | deny | deny |
-| `edit` · `README.md` | deny | deny | deny | deny | deny | deny | deny |
-| `edit` · `docs/workflow-v2/plans/x.md` | deny | deny | **allow** | deny | deny | deny | deny |
-| `shell` · `go test ./...` | deny | deny | deny | deny | **allow** | **allow** | **allow** |
-| `shell` · `git push origin feat` | deny | deny | deny | deny | deny | deny | **allow** |
-| `subagent` · `explorer` | **allow** | deny | deny | deny | deny | deny | deny |
-| `github-com_merge_pull_request` | deny | deny | deny | deny | deny | deny | deny |
-| `github-com_create_pull_request` | deny | deny | deny | deny | deny | deny | **allow** |
-| `github-com_issue_write` | deny | deny | deny | deny | deny | deny | deny |
-| `github-com_issue_read` | allow | allow | deny | allow | deny | allow | allow |
+| Check | orch | plan | rev | impl | test | git |
+| --- | --- | --- | --- | --- | --- | --- |
+| `read` · `foo.go` | allow | allow | allow | allow | allow | allow |
+| `edit` · `internal/x.go` | deny | deny | deny | **allow** | deny | deny |
+| `edit` · `README.md` | deny | deny | deny | deny | deny | deny |
+| `edit` · `docs/workflow-v2/plans/x.md` | deny | **allow** | deny | deny | deny | deny |
+| `shell` · `go test ./...` | deny | deny | deny | **allow** | **allow** | **allow** |
+| `shell` · `git push origin feat` | deny | deny | deny | deny | deny | **allow** |
+| `subagent` · `explore` | **allow** | deny | deny | deny | deny | deny |
+| `github-com_merge_pull_request` | deny | deny | deny | deny | deny | deny |
+| `github-com_create_pull_request` | deny | deny | deny | deny | deny | **allow** |
+| `github-com_issue_write` | deny | deny | deny | deny | deny | deny |
+| `github-com_issue_read` | allow | deny | allow | deny | allow | allow |
 
 Read-only roles get an MCP **deny-all plus a read allowlist** (`get_*`, `list_*`,
 `search_*`, `issue_read`, `pull_request_read`); write-capable roles get
@@ -89,12 +92,20 @@ Read-only roles get an MCP **deny-all plus a read allowlist** (`get_*`, `list_*`
 of AC-04; the residual instruction-level limits are listed in
 [governance and evidence](#governance-permissions-and-privacy).
 
+**Environment note (RTK):** the operator's RTK plugin rewrites git subcommands
+to `rtk git …` before the permission check, so literal `git <sub> *` allows do
+not match the rewritten command. The Git Manager therefore carries matching
+`rtk git <sub> *` mirrors for status/diff/log/branch/checkout/worktree/
+add/commit/push — rtk proxies the same git call, so the boundary is not
+widened. `rev-parse`/`remote`/`switch` are not rewritten (verified 2026-12-03).
+Whether `go test` is likewise rewritten is unverified; the affected `go *`
+allows are flagged for the AC-04 follow-up refinement.
+
 ### Operator-controlled models
 
 No project agent file sets `model`, `provider` or `variant`. `opencode debug agents`
-shows six roles resolving to models supplied by the operator's global
-`~/.config/opencode/opencode.json`; `explorer` has none and inherits the session
-model. The concrete assignments are **intentionally not recorded in this repository**
+shows all six roles resolving to models supplied by the operator's global
+`~/.config/opencode/opencode.json`. The concrete assignments are **intentionally not recorded in this repository**
 (AC-04 privacy). Nothing here edits personal config, credentials or providers. On
 model unavailability an agent reports and escalates — no silent fallback.
 
@@ -102,7 +113,8 @@ model unavailability an agent reports and escalates — no silent fallback.
 
 V2's `subagent` action takes a target agent ID, and a custom subagent uses **its
 own permissions**, not a subset of the parent's — giving isolated contexts. The
-Orchestrator allows exactly the six project roles. `opencode debug agents` confirms
+Orchestrator allows exactly the five project roles plus the built-in `explore`
+agent. `opencode debug agents` confirms
 the rules; the harness's own subagent dispatch confirms native support.
 
 ## One delegation/report contract
@@ -133,10 +145,10 @@ upstream “rulings, not stalls” autonomy was dropped (see [ADAPTATIONS.md](AD
   in [THIRD-PARTY-NOTICE.md](THIRD-PARTY-NOTICE.md)); GitHub issues/PRs/CI/review;
   native V2 agents, skills, permissions and subagents; accepted default-branch
   ADRs; the existing Go code and CI.
-- **Adapt:** skill content (mechanical ID/path fixes + governance edits); the seven
+- **Adapt:** skill content (mechanical ID/path fixes + governance edits); the six
   roles into native V2 agents; deny-by-default permissions; model assignment left to
   the operator. Full edit log in [ADAPTATIONS.md](ADAPTATIONS.md).
-- **Build:** seven thin agent prompts, the one delegation/report contract, this lean
+- **Build:** six thin agent prompts, the one delegation/report contract, this lean
   evaluation, the licence notice and adaptation log. Glue only.
 - **Drop:** the Superpowers plugin; `subagent-driven-development`; the Visual
   Companion HTTP server; `.superpowers/sdd/` ledger/todo; model-tier wording;
@@ -168,7 +180,7 @@ left **untouched** pending an explicit owner decision (AC-01 / AC-07).
   proposal is not itself a merge blocker; unresolved required decisions are.
 - **Mechanical boundaries (verified as rules):** no `edit`/`shell`/subagent for roles
   that do not need them; `github-com_merge_pull_request` and
-  `github-com_issue_write` denied for all seven; `github-com_create_pull_request`
+  `github-com_issue_write` denied for all six; `github-com_create_pull_request`
   allowed only for the Git Manager; read-only roles have MCP deny-all + read allowlist;
   the Orchestrator has no `shell` allow.
 - **Instruction-level limits (explicitly labelled):** the no-default-branch-write
@@ -176,8 +188,13 @@ left **untouched** pending an explicit owner decision (AC-01 / AC-07).
   reported API 404) and the Git Manager retains a `git push *` allow. Write
   ownership, “do not copy procedures”, and the non-use of remaining MCP write
   tools are instruction-level. Skill behaviour is guidance, not enforcement.
-- **Runtime enforcement** of an individual deny was **not** observed via a live
-  blocked call; the effective table is derived from the merged rule list using the
+- **Runtime enforcement:** a live blocked call **was observed on 2026-12-03** —
+  the delegated Git Manager's `git add/commit/push/status/diff/log` calls were
+  denied at runtime (RTK rewrite matched no allow; see the RTK note under
+  [permissions](#deny-by-default-permissions)), while `rev-parse`/`remote`/
+  `switch` passed. This demonstrates deny-by-default enforcement, not the
+  designed negative case; the latter and human authority remain unexercised.
+  The effective table is derived from the merged rule list using the
   documented last-match-wins semantics. That distinction is deliberate (AC-04).
 - **Privacy:** no model/provider/credential values in the repo; no personal config
   edits; no silent fallback or unauthorized override on model unavailability.
@@ -205,25 +222,34 @@ criterion unmet, or present test evidence bound to the previous head SHA, and
 confirm the gate stays closed. This is part of AC-06, which is incomplete below.
 
 **What the evidence does not prove:** that agents follow their prompts; that skills
-are used correctly in practice; that runtime denies block a live call; that CI on a
+are used correctly in practice; that the designed negative case is executed and
+blocked (the 2026-12-03 live deny was an environment interaction, not the
+designed case); that CI on a
 published PR passed; that any human independently reviewed this change; that
 time/token/cost data exists (none was collected); or that owner approval / merge
 was obtained. A green Go CI run on docs/config changes is not workflow evidence.
 
-## Verification evidence (captured 2026-12-01, v2.4.1)
+## Verification evidence (v2.4.1)
+
+Captured 2026-12-01; re-captured 2026-12-03 after the explorer→`explore`
+switch and the `mode: subagent` change:
 
 ```
 $ opencode --version
 opencode v2.4.1
 
 $ opencode debug agents
-→ 20 agents parsed; all 7 project roles discovered
-→ orchestrator mode=primary, others mode=all
-→ 6 roles resolve to operator-supplied models; explorer has none (inherits)
+→ 19 agents parsed; all 6 project roles discovered
+→ orchestrator mode=primary; planner, reviewer, implementer, tester,
+  git-manager mode=subagent
+→ all 6 roles resolve to operator-supplied models; the built-in explore
+  has none (inherits)
+→ orchestrator subagent rules: explore, planner, reviewer, implementer,
+  tester, git-manager — all allow
 → each agent: base [allow *,*] first, then deny *,* , then explicit allows
 
 $ opencode api get "/api/agent?location[directory]=<repo>"
-→ { location, data: 20 agents } — includes orchestrator, explorer, planner,
+→ { location, data: 19 agents } — includes orchestrator, planner,
   reviewer, implementer, tester, git-manager
 
 $ opencode api get "/api/skill?location[directory]=<repo>"
@@ -232,6 +258,13 @@ $ opencode api get "/api/skill?location[directory]=<repo>"
   test-driven-development, systematic-debugging,
   verification-before-completion, requesting-code-review,
   receiving-code-review, using-git-worktrees, finishing-a-development-branch
+
+$ delegated Git Manager publication attempt (2026-12-03, first run)
+→ git status/diff/log/branch/worktree/add/commit/push denied at runtime:
+  the RTK plugin rewrites them to `rtk git …`, matching no allow — live
+  deny-by-default enforcement observed for the first time
+→ git rev-parse/remote/switch allowed (not rewritten); no write executed,
+  nothing published in that attempt; mirrors added to the Git Manager after
 ```
 
 Project-scoped calls use `location[directory]`; unscoped calls default to the
@@ -244,8 +277,8 @@ repository-wide link check and `go test ./...` were also run (see the PR).
 | --- | --- | --- |
 | AC-01 | drafted, review pending | Reuse/Adapt/Build/Drop above; #39/#32/#30 preserved; **not independently reviewed**. |
 | AC-02 | demonstrated (discovery) / configured (practical use pending) | 10 skills pinned, attributed, adapted, discovered on v2.4.1; no plugin; **practical use in a pilot not exercised**. |
-| AC-03 | demonstrated (discovery) / configured (delegation pending) | 7 functional V2 agents, modes + permissions verified; **basic delegation exercise in a pilot not done**. |
-| AC-04 | configured + partially demonstrated | Merged rules + effective table captured; per-tool MCP denies; **live runtime enforcement and human authority not exercised**; instruction-level limits labelled. |
+| AC-03 | demonstrated (discovery) / configured (delegation pending) | 6 functional V2 agents, modes + permissions verified; **basic delegation exercise in a pilot not done**. |
+| AC-04 | configured + partially demonstrated | Merged rules + effective table captured; per-tool MCP denies; live runtime denies observed 2026-12-03 (RTK interaction); **designed negative case and human authority not exercised**; instruction-level limits labelled. |
 | AC-05 | drafted | `pr_ready` / `merge_ready`, negative-case design and “what evidence does not prove” written; **not exercised**. |
 | AC-06 | **incomplete — not run** | No end-to-end pilot, no published-PR CI inspection, no human review/handover, no executed negative case, no cost data. Reported as required. |
 | AC-07 | **incomplete — owner-gated** | Evaluation drafted, **not independently reviewed**; no owner approval; #30/#32 untouched; no merge; follow-ups proposed below. |
@@ -271,7 +304,7 @@ If human review or a necessary capability is unavailable, the pilot stays
 
 ## AC-07 — decision and next steps
 
-**Recommendation:** keep this minimal native V2 target — seven thin agents, ten
+**Recommendation:** keep this minimal native V2 target — six thin agents, ten
 reused/adapted Superpowers skills without the plugin, deny-by-default permissions,
 operator-controlled models, GitHub for authority and human merge. It directly
 answers PR #39's “documentation-only” failure with working config and is
@@ -281,7 +314,8 @@ or quota.
 **Remaining risks:** the pilot, independent human review, CI inspection and owner
 approval are outstanding; the no-default-branch-write rule is instruction-level;
 `using-git-worktrees` retains host-CLI wording; MCP read allowlists assume tool
-naming conventions.
+naming conventions; the built-in `explore` agent's read-only behaviour is
+OpenCode's, not enforced by project-local permission rules.
 
 **Disposition:** #30 / PR #32 / PR #39 are left open or as references **pending an
 explicit owner decision** — no closing, merging, discarding or scope change without
