@@ -1,0 +1,21 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Project-level permission layer.
+  //
+  // Read-only Git inspection (`git status`, `git log`) is a pure read
+  // operation and is allowed globally for every agent without its own
+  // deny-by-default policy (built-ins such as `explore`, and future
+  // project agents). The six workflow roles in `.opencode/agents/` carry
+  // their own allows because agent rules are evaluated after these rules
+  // and their deny-by-default would win otherwise — see
+  // docs/workflow-v2/README.md ("Deny-by-default permissions").
+  //
+  // The `rtk git …` forms mirror the operator's RTK plugin, which rewrites
+  // these subcommands before the permission check.
+  "permissions": [
+    { "action": "shell", "resource": "git status *", "effect": "allow" },
+    { "action": "shell", "resource": "git log *", "effect": "allow" },
+    { "action": "shell", "resource": "rtk git status *", "effect": "allow" },
+    { "action": "shell", "resource": "rtk git log *", "effect": "allow" }
+  ]
+}

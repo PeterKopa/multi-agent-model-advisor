@@ -43,6 +43,17 @@ permissions:
   - action: shell
     resource: "git rev-parse *"
     effect: allow
+  # RTK mirrors: the operator's plugin rewrites git status/diff/log to
+  # `rtk git …` (rev-parse is not rewritten).
+  - action: shell
+    resource: "rtk git status *"
+    effect: allow
+  - action: shell
+    resource: "rtk git diff *"
+    effect: allow
+  - action: shell
+    resource: "rtk git log *"
+    effect: allow
   # GitHub/MCP: deny every tool by default, then allow only the read tools
   # needed to fetch issue/PR context. Rules are appended last; last match wins.
   - action: "github-com_*"

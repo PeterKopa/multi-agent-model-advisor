@@ -21,6 +21,20 @@ permissions:
   - action: websearch
     resource: "*"
     effect: allow
+  # Read-only Git inspection for every role (pure read operations),
+  # including the RTK-rewritten forms.
+  - action: shell
+    resource: "git status *"
+    effect: allow
+  - action: shell
+    resource: "git log *"
+    effect: allow
+  - action: shell
+    resource: "rtk git status *"
+    effect: allow
+  - action: shell
+    resource: "rtk git log *"
+    effect: allow
   # GitHub/MCP: deny every tool by default, then allow only the read tools
   # needed to fetch issue/PR context. Rules are appended last; last match wins.
   - action: "github-com_*"

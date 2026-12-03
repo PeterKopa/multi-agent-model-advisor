@@ -25,6 +25,20 @@ permissions:
   - action: question
     resource: "*"
     effect: allow
+  # Read-only Git inspection for every role (pure read operations),
+  # including the RTK-rewritten forms.
+  - action: shell
+    resource: "git status *"
+    effect: allow
+  - action: shell
+    resource: "git log *"
+    effect: allow
+  - action: shell
+    resource: "rtk git status *"
+    effect: allow
+  - action: shell
+    resource: "rtk git log *"
+    effect: allow
   - action: "github-com_*"
     resource: "*"
     effect: allow
