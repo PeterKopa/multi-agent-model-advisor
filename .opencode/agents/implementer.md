@@ -39,14 +39,26 @@ permissions:
   - action: edit
     resource: "internal/*"
     effect: allow
+  # Test/build commands; RTK rewrites go test/build/vet to `rtk go …`
+  # (gofmt is not rewritten), so the mirrored forms accompany the
+  # literals.
   - action: shell
     resource: "go test *"
+    effect: allow
+  - action: shell
+    resource: "rtk go test *"
     effect: allow
   - action: shell
     resource: "go build *"
     effect: allow
   - action: shell
+    resource: "rtk go build *"
+    effect: allow
+  - action: shell
     resource: "go vet *"
+    effect: allow
+  - action: shell
+    resource: "rtk go vet *"
     effect: allow
   - action: shell
     resource: "gofmt *"

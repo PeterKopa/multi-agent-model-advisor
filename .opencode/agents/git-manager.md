@@ -53,13 +53,16 @@ permissions:
     resource: "git worktree *"
     effect: allow
   # PR handover (owner-added): create the PR after the recorded human
-  # handover approval, read it back, and edit the PR description when the
-  # Orchestrator hands over a reviewed body. No other role has a `gh`
-  # allow; there is deliberately no `gh pr merge *` or `gh pr ready *`
-  # allow anywhere — merge and the draft-to-ready transition stay
-  # human-only.
+  # handover approval, read it back, edit the PR description when the
+  # Orchestrator hands over a reviewed body, and mark the PR ready for
+  # review only on the recorded handover approval. No other role has a
+  # `gh` allow; there is deliberately no `gh pr merge *` allow anywhere —
+  # the final merge stays human-only.
   - action: shell
     resource: "gh pr edit *"
+    effect: allow
+  - action: shell
+    resource: "gh pr ready*"
     effect: allow
   - action: shell
     resource: "gh pr view*"
@@ -80,7 +83,8 @@ permissions:
     resource: "go test *"
     effect: allow
   # RTK plugin (operator environment): rewrites git subcommands to
-  # `rtk git …` and `gh pr edit/create/view` calls to `rtk gh …` before
+  # `rtk git …`, `gh pr edit/ready/view/create` calls to `rtk gh …` and
+  # `go test` to `rtk go …` before
   # the permission check, so the literal allows above do not match. These
   # mirrors keep the allowed subcommands working under the rewrite; rtk
   # proxies the same call, so the boundary is not widened.
@@ -119,10 +123,16 @@ permissions:
     resource: "rtk gh pr edit *"
     effect: allow
   - action: shell
+    resource: "rtk gh pr ready*"
+    effect: allow
+  - action: shell
     resource: "rtk gh pr view*"
     effect: allow
   - action: shell
     resource: "rtk gh pr create *"
+    effect: allow
+  - action: shell
+    resource: "rtk go test *"
     effect: allow
   - action: "github-com_*"
     resource: "*"
@@ -175,8 +185,9 @@ approval. You have **no independent quality verdict** and **no final merge**.
   configuration or generated secrets. Verify with `git status` and `git diff`
   before and after.
 - Allowed Git surface: create branch/worktree, add and commit the reviewed
-  files, push the feature branch, open the PR against the agreed base, and
-  apply a PR description update the Orchestrator hands over. Follow the
+  files, push the feature branch, open the PR against the agreed base,
+  apply a PR description update the Orchestrator hands over, and mark the
+  PR ready for review only on the recorded handover approval. Follow the
   repository's PR template and conventions.
 - Record the resulting branch, commit SHA and PR URL in the one
   [delegation/report contract](../../docs/workflow-v2/README.md#one-delegationreport-contract),
@@ -202,7 +213,9 @@ removed — see the [adaptation log](../../docs/workflow-v2/ADAPTATIONS.md).
 No product-code edits, no independent review or test verdict, no merge, no
 direct or force push to the protected default branch, no branch-protection
 changes, no subagents, no configuration or model/provider edits. Final merge is
-human-only and is recorded in the PR outside the reviewed commit. The
+human-only and is recorded in the PR outside the reviewed commit. Marking a PR
+ready for review (`gh pr ready`) is Git-Manager-only and instruction-gated on
+the recorded handover approval. The
 `github-com_merge_pull_request` deny and the absence of a `git merge *` allow
 are intended mechanical boundaries; because `main` has no branch protection
 and MCP permissions are per-tool, the no-default-branch-write rule remains

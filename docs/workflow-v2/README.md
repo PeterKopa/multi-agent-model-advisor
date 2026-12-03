@@ -91,7 +91,7 @@ Representative **effective** permissions, derived from the merged rule list in
 | `shell` · `gh pr create --title t` | deny | deny | deny | deny | deny | **allow** |
 | `shell` · `gh pr edit 40 --body-file f` | deny | deny | deny | deny | deny | **allow** |
 | `shell` · `gh pr merge 40` | deny | deny | deny | deny | deny | deny |
-| `shell` · `gh pr ready 40` | deny | deny | deny | deny | deny | deny |
+| `shell` · `gh pr ready 40` | deny | deny | deny | deny | deny | **allow** |
 | `subagent` · `explore` | **allow** | deny | deny | deny | deny | deny |
 | `github-com_merge_pull_request` | deny | deny | deny | deny | deny | deny |
 | `github-com_create_pull_request` | deny | deny | deny | deny | deny | **allow** |
@@ -117,14 +117,20 @@ Manager mirrors its full write path (status/diff/log/branch/checkout/worktree/
 add/commit/push) — rtk proxies the same git call, so the boundary is not
 widened. `rev-parse`/`remote`/`switch` are not rewritten (verified 2026-12-03).
 A live probe on 2026-12-03 confirmed `go test` is likewise rewritten and denied
-at runtime (`go test …` → `rtk go test …`, no mirror allow); the affected
-`go *` allows of tester/implementer/git-manager are flagged for the AC-04
-follow-up refinement (first candidates: an `rtk go test *` mirror and an
-audit of other rewritten non-git tools). `rtk hook opencode` probes the same
-day showed `gh pr edit`/`gh pr create` and plain `gh pr view` are rewritten
-too (`gh …` → `rtk gh …`; compact `--json` calls stay untouched), so the
-Git Manager's PR-handover allows carry `rtk gh …` mirrors by the same
-pattern. The probes also surfaced a caveat: rtk **warns it cannot parse the
+at runtime (`go test …` → `rtk go test …`); `go build` and `go vet` are
+rewritten too, while `gofmt` is not (verified the same day). The affected
+allows therefore carry `rtk go …` mirrors: `rtk go test/build *` for the
+tester (owner-added), `rtk go test/build/vet *` for the implementer and
+`rtk go test *` for the Git Manager. `go vet`/`gofmt` are deliberately
+absent from the tester — static analysis and formatting are the
+Implementer's surface, and `gofmt -w` would even write source files through
+the shell, breaking the tester's read-only stance. The earlier follow-up
+flag is resolved; the audit of further rewritten non-git tools stays open.
+`rtk hook opencode` probes the same
+day showed `gh pr edit`/`gh pr create`/`gh pr ready` and plain `gh pr view`
+are rewritten too (`gh …` → `rtk gh …`; compact `--json` calls stay
+untouched), so the Git Manager's PR-handover allows carry `rtk gh …`
+mirrors by the same pattern. The probes also surfaced a caveat: rtk **warns it cannot parse the
 permissions** in the operator's global config or the project
 `opencode.jsonc` (JSONC comments), so the plugin's "a rewrite never changes
 the verdict" safeguard runs on incomplete data — the mirrors, not that
@@ -218,11 +224,14 @@ left **untouched** pending an explicit owner decision (AC-01 / AC-07).
   proposal is not itself a merge blocker; unresolved required decisions are.
 - **Mechanical boundaries (verified as rules):** no `edit`/`subagent` for roles
   that do not need them; `shell` everywhere is limited to read-only Git
-  inspection (`git status`/`git log`) plus each role's test/build commands —
+  inspection (`git status`/`git log`) plus each role's verification commands
+  (`go test`/`go build`; the implementer additionally `go vet`/`gofmt`) —
   Git writes stay Git-Manager-only; `gh` is Git-Manager-only and limited to
-  `gh pr edit`/`gh pr view`/`gh pr create` — there is no `gh pr merge *` or
-  `gh pr ready *` allow for any role, so merge and the draft→ready transition
-  stay human-only; `github-com_merge_pull_request` and
+  `gh pr edit`/`gh pr ready`/`gh pr view`/`gh pr create` — there is no
+  `gh pr merge *` allow for any role, so the final merge stays human-only;
+  the draft→ready transition is Git-Manager-only and instruction-gated on
+  the recorded handover approval (not exercised for PR #40, which stays
+  draft); `github-com_merge_pull_request` and
   `github-com_issue_write` denied for all six; `github-com_create_pull_request`
   allowed only for the Git Manager; read-only roles have MCP deny-all + read allowlist.
 - **Instruction-level limits (explicitly labelled):** the no-default-branch-write
@@ -234,10 +243,13 @@ left **untouched** pending an explicit owner decision (AC-01 / AC-07).
   the delegated Git Manager's `git add/commit/push/status/diff/log` calls were
   denied at runtime (RTK rewrite matched no allow; see the RTK note under
   [permissions](#deny-by-default-permissions)), while `rev-parse`/`remote`/
-  `switch` passed. This demonstrates deny-by-default enforcement, not the
-  designed negative case; the latter and human authority remain unexercised.
-  The effective table is derived from the merged rule list using the
-  documented last-match-wins semantics. That distinction is deliberate (AC-04).
+  `switch` passed. A live **allowed** call was observed the same day: the Git
+  Manager's `gh pr edit 40` passed through the owner-added `gh`/`rtk gh`
+  allows ("ok edited #40"). This demonstrates deny-by-default and
+  explicit-allow enforcement; the designed negative case and human authority
+  remain unexercised. The effective table is derived from the merged rule
+  list using the documented last-match-wins semantics. That distinction is
+  deliberate (AC-04).
 - **Privacy:** no model/provider/credential values in the repo; no personal config
   edits; no silent fallback or unauthorized override on model unavailability.
 
@@ -319,13 +331,26 @@ $ delegated Git Manager publication attempt (2026-12-03, first run)
 
 $ rtk hook opencode "<command>" (2026-12-03, registry probes)
 → controls: "git add file.txt" → rewritten; "git rev-parse HEAD" → {}
-→ "gh pr edit 40 --body-file /tmp/f" and "gh pr create …" → rewritten to
-  `rtk gh …`; plain "gh pr view 40" → rewritten; compact
-  "gh pr view 40 --json number" → {} (registry leaves it untouched)
+→ "gh pr edit 40 --body-file /tmp/f", "gh pr create …" and "gh pr ready 40"
+  → rewritten to `rtk gh …`; plain "gh pr view 40" → rewritten; compact
+  "gh pr view 40 --json number" → {} (registry leaves it untouched);
+  "gh pr merge 40" → rewritten as well, but no merge allow exists in any
+  form, so merge stays mechanically denied
+→ "go build ./…" and "go vet ./…" → rewritten to `rtk go …`; "gofmt -l ."
+  → {} (not rewritten) — go mirrors accompany the literals afterwards
 → warning on every call: rtk "failed to parse permissions" from the
   operator's global opencode.json and the project opencode.jsonc — its
   permission-aware rewrite safeguard runs on incomplete data; gh mirrors
   added to the Git Manager after these probes
+
+$ delegated Git Manager gh-handover publication (2026-12-03, attempt 4)
+→ commit 1c5a762 pushed (c8f7827..1c5a762), 2 files, +70/−11
+→ `gh pr edit 40 --body-file …` ALLOWED at runtime via the owner-added
+  gh/rtk-gh allows → "ok edited #40" — first live positive observation
+  of a role allow (a live deny was observed earlier the same day)
+→ PR read-back: OPEN, still draft, 7811-char body; no `gh pr ready` run
+→ subagent toolset observation: no github-com_* MCP tools in the Git
+  Manager's toolset — the MCP-exposure caveat is confirmed live
 ```
 
 Project-scoped calls use `location[directory]`; unscoped calls default to the
@@ -338,8 +363,8 @@ repository-wide link check and `go test ./...` were also run (see the PR).
 | --- | --- | --- |
 | AC-01 | drafted, review pending | Reuse/Adapt/Build/Drop above; #39/#32/#30 preserved; **not independently reviewed**. |
 | AC-02 | demonstrated (discovery) / configured (practical use pending) | 10 skills pinned, attributed, adapted, discovered on v2.4.1; no plugin; **practical use in a pilot not exercised**. |
-| AC-03 | demonstrated (discovery + one publication delegation) / configured (broader delegation pending) | 6 functional V2 agents, modes + permissions verified; one real delegation round exercised (Git Manager publication, 2026-12-03); **broader delegation exercise in a pilot not done**. |
-| AC-04 | configured + partially demonstrated | Merged rules + effective table captured; per-tool MCP denies; live runtime denies observed 2026-12-03 (RTK interaction); `gh` rewrites probe-verified and mirrored; `go *` allows broken under RTK (follow-up flagged); **designed negative case and human authority not exercised**; instruction-level limits labelled. |
+| AC-03 | demonstrated (discovery + publication delegations) / configured (broader delegation pending) | 6 functional V2 agents, modes + permissions verified; four delegation rounds exercised (one blocked-diagnosed, three successful Git Manager publications incl. the gh PR handover, 2026-12-03); **broader delegation exercise in a pilot not done**. |
+| AC-04 | configured + partially demonstrated | Merged rules + effective table captured; per-tool MCP denies; live runtime deny **and** a live allow observed 2026-12-03 (RTK interaction); `gh` and `go test/build/vet` rewrites probe-verified and mirrored (`gofmt` not rewritten; `go vet`/`gofmt` implementer-only); **designed negative case and human authority not exercised**; instruction-level limits labelled. |
 | AC-05 | drafted | `pr_ready` / `merge_ready`, negative-case design and “what evidence does not prove” written; **not exercised**. |
 | AC-06 | **incomplete — not run** | No end-to-end pilot, no published-PR CI inspection, no human review/handover, no executed negative case, no cost data. Reported as required. |
 | AC-07 | **incomplete — owner-gated** | Evaluation drafted, **not independently reviewed**; no owner approval; #30/#32 untouched; no merge; follow-ups proposed below. |
@@ -376,8 +401,8 @@ or quota.
 approval are outstanding; the no-default-branch-write rule is instruction-level;
 `using-git-worktrees` retains host-CLI wording; MCP read allowlists assume tool
 naming conventions; the built-in `explore` agent's read-only behaviour is
-OpenCode's, not enforced by project-local permission rules; the `go test *`
-allows are broken under the RTK rewrite (flagged for the AC-04 follow-up).
+OpenCode's, not enforced by project-local permission rules; the RTK rewrite
+audit beyond the mirrored git/gh/go set stays open.
 
 **Disposition:** #30 / PR #32 / PR #39 are left open or as references **pending an
 explicit owner decision** — no closing, merging, discarding or scope change without

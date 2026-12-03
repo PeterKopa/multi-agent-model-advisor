@@ -19,17 +19,23 @@ permissions:
   - action: webfetch
     resource: "*"
     effect: allow
+  # Local verification commands; RTK rewrites go test/build to
+  # `rtk go …`, so the mirrored forms accompany the literals.
+  # `go vet`/`gofmt` are intentionally absent: static analysis and
+  # formatting are the Implementer's surface — and `gofmt -w` would
+  # write source files through the shell, violating this role's
+  # read-only stance.
   - action: shell
     resource: "go test *"
+    effect: allow
+  - action: shell
+    resource: "rtk go test *"
     effect: allow
   - action: shell
     resource: "go build *"
     effect: allow
   - action: shell
-    resource: "go vet *"
-    effect: allow
-  - action: shell
-    resource: "gofmt *"
+    resource: "rtk go build *"
     effect: allow
   - action: shell
     resource: "git status *"
