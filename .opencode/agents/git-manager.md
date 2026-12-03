@@ -4,7 +4,7 @@ mode: subagent
 permissions:
   # Deny-by-default and the shared read baseline live in the project
   # `opencode.json`; config rules precede these role rules. Git writes go
-  # through a narrow shell allowlist; no file edits, no subagents,
+  # through a narrow shell allowlist; no `edit`-tool grant, no subagents,
   # no PR merge.
   - action: question
     resource: "*"
@@ -23,10 +23,10 @@ permissions:
     effect: allow
   - action: shell
     resource: "git branch *"
-    effect: allow
+    effect: ask
   - action: shell
     resource: "git checkout *"
-    effect: allow
+    effect: ask
   - action: shell
     resource: "git switch *"
     effect: allow
@@ -66,22 +66,24 @@ permissions:
   # RTK plugin (operator environment): rewrites git subcommands to
   # `rtk git …`, `gh pr edit/ready/view/create` calls to `rtk gh …` and
   # `go test` to `rtk go …` before
-  # the permission check, so the literal allows above do not match. These
+  # the permission check, so the literal rules above may not match. These
   # mirrors keep the allowed subcommands working under the rewrite; rtk
-  # proxies the same call, so the boundary is not widened.
+  # proxies the same call, so the boundary is not widened. Both spellings
+  # of branch and checkout are operator-gated (`ask`).
   # `rev-parse`/`remote`/`switch` are not rewritten (verified 2026-12-03;
   # gh rewrites verified via `rtk hook opencode` probes the same day —
   # compact `--json` gh calls stay untouched, the mirrors cover the
-  # rewritten forms). The status/log mirrors live in `opencode.json`.
+  # rewritten forms); `switch` stays a plain allow. The status/log mirrors
+  # live in `opencode.json`.
   - action: shell
     resource: "rtk git diff *"
     effect: allow
   - action: shell
     resource: "rtk git branch *"
-    effect: allow
+    effect: ask
   - action: shell
     resource: "rtk git checkout *"
-    effect: allow
+    effect: ask
   - action: shell
     resource: "rtk git worktree *"
     effect: allow
@@ -94,6 +96,54 @@ permissions:
   - action: shell
     resource: "rtk git push *"
     effect: allow
+  # Force/mirror-push denial (owner decisions 2026-12-04): the broad push
+  # allow above publishes feature branches; the force forms (`--force*`,
+  # `-f`, `+refspec`) and `--mirror` are denied mechanically for this role
+  # too. The patterns match only the specified flag positions plus the
+  # +refspec form; exotic flag abbreviations remain covered by the
+  # instruction-level boundary, not an exhaustive parser.
+  - action: shell
+    resource: "git push --force*"
+    effect: deny
+  - action: shell
+    resource: "git push * --force*"
+    effect: deny
+  - action: shell
+    resource: "git push -f *"
+    effect: deny
+  - action: shell
+    resource: "git push * -f *"
+    effect: deny
+  - action: shell
+    resource: "git push * +*"
+    effect: deny
+  - action: shell
+    resource: "rtk git push --force*"
+    effect: deny
+  - action: shell
+    resource: "rtk git push * --force*"
+    effect: deny
+  - action: shell
+    resource: "rtk git push -f *"
+    effect: deny
+  - action: shell
+    resource: "rtk git push * -f *"
+    effect: deny
+  - action: shell
+    resource: "rtk git push * +*"
+    effect: deny
+  - action: shell
+    resource: "git push --mirror*"
+    effect: deny
+  - action: shell
+    resource: "git push * --mirror*"
+    effect: deny
+  - action: shell
+    resource: "rtk git push --mirror*"
+    effect: deny
+  - action: shell
+    resource: "rtk git push * --mirror*"
+    effect: deny
   - action: shell
     resource: "rtk gh pr edit *"
     effect: allow
@@ -179,15 +229,20 @@ removed — see the [adaptation log](../../docs/workflow-v2/ADAPTATIONS.md).
 
 ## Boundaries
 
-No product-code edits, no independent review or test verdict, no merge, no
-direct or force push to the protected default branch, no branch-protection
-changes, no subagents, no configuration or model/provider edits. Final merge is
-human-only and is recorded in the PR outside the reviewed commit. Marking a PR
-ready for review (`gh pr ready`) is Git-Manager-only and instruction-gated on
-the recorded handover approval. The
+No `edit`-tool grant (Git commands can still change files and refs), no
+independent review or test verdict, no merge, no force or mirror push — the
+matched `--force*`, `-f`, `+refspec` and `--mirror` forms in the specified
+positions, plus their `rtk` equivalents, are denied by rule (see the denial
+blocks in the permissions above); flag abbreviations remain instruction-level,
+not an exhaustive-parser claim. No direct push to the protected default branch,
+no branch-protection changes, no subagents, no configuration or model/provider
+edits. Final merge is human-only and is recorded in the PR outside the reviewed
+commit. Marking a PR ready for review (`gh pr ready`) is Git-Manager-only and
+instruction-gated on the recorded handover approval. The
 `github-com_merge_pull_request` deny and the absence of a `git merge *` allow
-are intended mechanical boundaries; because `main` has no branch protection
-and MCP permissions are per-tool, the no-default-branch-write rule remains
-**instruction-level** today. If deterministic, permission-controlled tools are
-later verified to enforce this boundary, the role may be reduced — that change
-requires owner approval.
+are intended mechanical boundaries. GitHub's active rules on `main` block
+non-fast-forward updates and deletion; no PR-requirement rule exists, so
+ordinary fast-forward pushes to `main` remain an **instruction-level** gap
+today. If deterministic, permission-controlled tools are later verified to
+enforce this boundary, the role may be reduced — that change requires owner
+approval.

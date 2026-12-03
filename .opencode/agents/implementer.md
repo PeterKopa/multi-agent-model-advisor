@@ -3,42 +3,53 @@ description: Implement agreed changes, write appropriate tests and address findi
 mode: subagent
 permissions:
   # Deny-by-default and the shared read baseline live in the project
-  # `opencode.json`; config rules precede these role rules. Product-code
-  # writes are scoped to cmd/ and internal/; repo-content maintenance
-  # paths are operator-gated (ask).
+  # `opencode.json`; config rules precede these role rules. The broad
+  # `edit *` allow is governed by the normal review/PR process. Operator
+  # gates (ask) cover permission- and instruction-bearing surfaces; env
+  # hygiene follows so the `*.env*` deny beats the ask gates and the
+  # `*.env.example` template allow is last among the env rules. Final
+  # credential denies mirror the config's in-repo credential patterns;
+  # over-matching ordinary in-worktree paths is deliberately conservative
+  # (fail-closed).
   - action: edit
-    resource: ".opencode/*"
-    effect: ask
-  - action: edit
-    resource: "README.md"
+    resource: "*"
     effect: allow
   - action: edit
     resource: "AGENTS.md"
     effect: ask
   - action: edit
-    resource: "opencode.json"
+    resource: "opencode.json*"
     effect: ask
   - action: edit
-    resource: "cmd/*"
+    resource: ".opencode/*"
+    effect: ask
+  - action: edit
+    resource: "*.env*"
+    effect: deny
+  - action: edit
+    resource: "*.env.example"
     effect: allow
   - action: edit
-    resource: "internal/*"
-    effect: allow
+    resource: "*.ssh/*"
+    effect: deny
   - action: edit
-    resource: "docs/*"
-    effect: allow
+    resource: "*.gnupg/*"
+    effect: deny
   - action: edit
-    resource: ".github/workflows/*"
-    effect: allow
+    resource: "*.aws/*"
+    effect: deny
   - action: edit
-    resource: ".gitignore"
-    effect: allow
+    resource: "*.kube/*"
+    effect: deny
   - action: edit
-    resource: "go.mod"
-    effect: allow
+    resource: "*.config/gh/*"
+    effect: deny
   - action: edit
-    resource: "LICENSE"
-    effect: allow
+    resource: "*.docker/config.json"
+    effect: deny
+  - action: edit
+    resource: "*kubeconfig*"
+    effect: deny
   # Test/build commands; RTK rewrites go test/build/vet to `rtk go …`
   # (gofmt is not rewritten), so the mirrored forms accompany the
   # literals.
@@ -125,7 +136,11 @@ installed.
 ## Boundaries
 
 No commits, pushes, branch/worktree changes, PR creation or merges — those
-belong to the Git Manager. No configuration, CI or model/provider edits. Do not
-launch subagents, do not act as your own reviewer, and do not bypass a required
-gate. The path-scoped `edit` and shell allow rules are best-effort at this
-stage; canonical write ownership is **instruction-level** until verified.
+belong to the Git Manager. Ordinary writes follow the delegated task scope;
+explicitly authorized workflow edits to permission- or instruction-bearing
+surfaces (`AGENTS.md`, `opencode.json*`, `.opencode/*`) still require operator
+approval through the `ask` gate, and env/credential hygiene stays denied. CI
+ownership is **instruction-level**. Model/provider configuration edits remain
+out of scope. Do not launch subagents, do not act as your own reviewer, and do
+not bypass a required gate. The `edit` and shell allow rules are best-effort;
+canonical write ownership is **instruction-level**.
