@@ -2,38 +2,13 @@
 description: Independent plan review and independent requirements/code review against the original issue.
 mode: subagent
 permissions:
-  # Deny by default; read-only with respect to product source and Git state.
-  - action: "*"
-    resource: "*"
-    effect: deny
-  - action: read
-    resource: "*"
-    effect: allow
-  - action: glob
-    resource: "*"
-    effect: allow
-  - action: grep
-    resource: "*"
-    effect: allow
-  - action: webfetch
-    resource: "*"
-    effect: allow
+  # Deny-by-default and the shared read baseline (read/glob/grep/webfetch,
+  # *.env* hygiene, read-only git status/log + RTK mirrors) live in the
+  # project `opencode.json`; config rules precede these role rules. This
+  # role stays read-only with respect to product source and Git state and
+  # lists only role-specific grants.
   - action: websearch
     resource: "*"
-    effect: allow
-  # Read-only Git inspection for every role (pure read operations),
-  # including the RTK-rewritten forms.
-  - action: shell
-    resource: "git status *"
-    effect: allow
-  - action: shell
-    resource: "git log *"
-    effect: allow
-  - action: shell
-    resource: "rtk git status *"
-    effect: allow
-  - action: shell
-    resource: "rtk git log *"
     effect: allow
   # GitHub/MCP: deny every tool by default, then allow only the read tools
   # needed to fetch issue/PR context. Rules are appended last; last match wins.
@@ -63,12 +38,6 @@ permissions:
     effect: allow
   - action: skill
     resource: verification-before-completion
-    effect: allow
-  - action: read
-    resource: "*.env*"
-    effect: deny
-  - action: read
-    resource: "*.env.example"
     effect: allow
 ---
 

@@ -2,42 +2,15 @@
 description: Owns issue-level coordination, delegation, coverage reconciliation and escalation. One accountable Orchestrator per issue.
 mode: primary
 permissions:
-  # Deny by default. V2 appends these rules after the base allow-all policy,
-  # so unlisted actions (edit, shell, MCP, subagent) are blocked.
-  - action: "*"
-    resource: "*"
-    effect: deny
-  - action: read
-    resource: "*"
-    effect: allow
-  - action: glob
-    resource: "*"
-    effect: allow
-  - action: grep
-    resource: "*"
-    effect: allow
-  - action: webfetch
-    resource: "*"
-    effect: allow
+  # Deny-by-default and the shared read baseline (read/glob/grep/webfetch,
+  # *.env* hygiene, read-only `git status`/`git log` + RTK mirrors) live in
+  # the project `opencode.json`; config rules precede these role rules.
+  # This file lists only role-specific grants.
   - action: websearch
     resource: "*"
     effect: allow
   - action: question
     resource: "*"
-    effect: allow
-  # Read-only Git inspection for every role (pure read operations),
-  # including the RTK-rewritten forms.
-  - action: shell
-    resource: "git status *"
-    effect: allow
-  - action: shell
-    resource: "git log *"
-    effect: allow
-  - action: shell
-    resource: "rtk git status *"
-    effect: allow
-  - action: shell
-    resource: "rtk git log *"
     effect: allow
   - action: "github-com_*"
     resource: "*"
@@ -88,12 +61,6 @@ permissions:
   - action: "github-com_issue_write"
     resource: "*"
     effect: deny
-  - action: read
-    resource: "*.env*"
-    effect: deny
-  - action: read
-    resource: "*.env.example"
-    effect: allow
 ---
 
 # Orchestrator
@@ -160,5 +127,5 @@ authority is human-only and is recorded in the PR, outside the reviewed commit.
 Write ownership and the no-default-branch-write rule are
 **instruction-level** today. The `github-com_merge_pull_request`,
 `github-com_create_pull_request` and `github-com_issue_write` denies are
-mechanical per-tool boundaries, and this agent has no `shell` allow (see
+mechanical per-tool boundaries, and this agent's shell surface is limited to the shared read-only rules in `opencode.json` (see
 [governance and evidence](../../docs/workflow-v2/README.md#governance-permissions-and-privacy)).

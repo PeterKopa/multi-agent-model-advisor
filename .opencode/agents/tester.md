@@ -2,23 +2,10 @@
 description: Independently verify acceptance criteria, test results and applicable CI evidence.
 mode: subagent
 permissions:
-  # Deny by default; read-only with respect to source and Git state.
-  # Only local verification commands are allowed through the shell.
-  - action: "*"
-    resource: "*"
-    effect: deny
-  - action: read
-    resource: "*"
-    effect: allow
-  - action: glob
-    resource: "*"
-    effect: allow
-  - action: grep
-    resource: "*"
-    effect: allow
-  - action: webfetch
-    resource: "*"
-    effect: allow
+  # Deny-by-default and the shared read baseline live in the project
+  # `opencode.json`; config rules precede these role rules. This role
+  # stays read-only with respect to source and Git state; only local
+  # verification commands are allowed through the shell.
   # Local verification commands; RTK rewrites go test/build to
   # `rtk go …`, so the mirrored forms accompany the literals.
   # `go vet`/`gofmt` are intentionally absent: static analysis and
@@ -38,28 +25,28 @@ permissions:
     resource: "rtk go build *"
     effect: allow
   - action: shell
-    resource: "git status *"
-    effect: allow
-  - action: shell
     resource: "git diff *"
-    effect: allow
-  - action: shell
-    resource: "git log *"
     effect: allow
   - action: shell
     resource: "git rev-parse *"
     effect: allow
-  # RTK mirrors: the operator's plugin rewrites git status/diff/log to
-  # `rtk git …` (rev-parse is not rewritten).
-  - action: shell
-    resource: "rtk git status *"
-    effect: allow
+  # RTK mirror: the operator's plugin rewrites git diff to `rtk git diff …`
+  # (rev-parse is not rewritten; the status/log mirrors live in opencode.json).
   - action: shell
     resource: "rtk git diff *"
     effect: allow
+  # Permission-state verification: dump merged agent rule sets. Kept
+  # behind the operator gate (ask — answer "once", never "always"):
+  # only `debug agents` is empirically audited; the wider debug subcommand
+  # surface is not. Calls are rare (permission-change verification).
+  # The rtk mirror is insurance if the plugin rewrites the call; whether
+  # it does is unverified — a dead mirror is harmless.
   - action: shell
-    resource: "rtk git log *"
-    effect: allow
+    resource: "opencode debug *"
+    effect: ask
+  - action: shell
+    resource: "rtk opencode debug *"
+    effect: ask
   # GitHub/MCP: deny every tool by default, then allow only the read tools
   # needed to fetch issue/PR context. Rules are appended last; last match wins.
   - action: "github-com_*"
@@ -82,12 +69,6 @@ permissions:
     effect: allow
   - action: skill
     resource: verification-before-completion
-    effect: allow
-  - action: read
-    resource: "*.env*"
-    effect: deny
-  - action: read
-    resource: "*.env.example"
     effect: allow
 ---
 

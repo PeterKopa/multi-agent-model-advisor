@@ -2,23 +2,10 @@
 description: Coordinate authorized Git writes, branches, worktrees, commits and PR handover; no independent quality verdict or final merge.
 mode: subagent
 permissions:
-  # Deny by default. Git writes go through a narrow shell allowlist; no file
-  # edits, no subagents, no PR merge.
-  - action: "*"
-    resource: "*"
-    effect: deny
-  - action: read
-    resource: "*"
-    effect: allow
-  - action: glob
-    resource: "*"
-    effect: allow
-  - action: grep
-    resource: "*"
-    effect: allow
-  - action: webfetch
-    resource: "*"
-    effect: allow
+  # Deny-by-default and the shared read baseline live in the project
+  # `opencode.json`; config rules precede these role rules. Git writes go
+  # through a narrow shell allowlist; no file edits, no subagents,
+  # no PR merge.
   - action: question
     resource: "*"
     effect: allow
@@ -26,13 +13,7 @@ permissions:
     resource: "*"
     effect: allow
   - action: shell
-    resource: "git status *"
-    effect: allow
-  - action: shell
     resource: "git diff *"
-    effect: allow
-  - action: shell
-    resource: "git log *"
     effect: allow
   - action: shell
     resource: "git rev-parse *"
@@ -91,15 +72,9 @@ permissions:
   # `rev-parse`/`remote`/`switch` are not rewritten (verified 2026-12-03;
   # gh rewrites verified via `rtk hook opencode` probes the same day —
   # compact `--json` gh calls stay untouched, the mirrors cover the
-  # rewritten forms).
-  - action: shell
-    resource: "rtk git status *"
-    effect: allow
+  # rewritten forms). The status/log mirrors live in `opencode.json`.
   - action: shell
     resource: "rtk git diff *"
-    effect: allow
-  - action: shell
-    resource: "rtk git log *"
     effect: allow
   - action: shell
     resource: "rtk git branch *"
@@ -149,12 +124,6 @@ permissions:
   - action: "github-com_issue_write"
     resource: "*"
     effect: deny
-  - action: read
-    resource: "*.env*"
-    effect: deny
-  - action: read
-    resource: "*.env.example"
-    effect: allow
 ---
 
 # Git Manager

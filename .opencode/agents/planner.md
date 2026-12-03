@@ -2,36 +2,9 @@
 description: Right-sized work items, design, implementation planning and delegated ADR proposals.
 mode: subagent
 permissions:
-  # Deny by default. Writes are path-scoped to plan and ADR proposal documents.
-  - action: "*"
-    resource: "*"
-    effect: deny
-  - action: read
-    resource: "*"
-    effect: allow
-  - action: glob
-    resource: "*"
-    effect: allow
-  - action: grep
-    resource: "*"
-    effect: allow
-  - action: webfetch
-    resource: "*"
-    effect: allow
-  # Read-only Git inspection for every role (pure read operations),
-  # including the RTK-rewritten forms.
-  - action: shell
-    resource: "git status *"
-    effect: allow
-  - action: shell
-    resource: "git log *"
-    effect: allow
-  - action: shell
-    resource: "rtk git status *"
-    effect: allow
-  - action: shell
-    resource: "rtk git log *"
-    effect: allow
+  # Deny-by-default and the shared read baseline live in the project
+  # `opencode.json`; config rules precede these role rules. Writes here
+  # are path-scoped to plan and ADR proposal documents.
   - action: edit
     resource: "docs/workflow-v2/plans/*"
     effect: allow
@@ -46,12 +19,6 @@ permissions:
     effect: allow
   - action: skill
     resource: writing-plans
-    effect: allow
-  - action: read
-    resource: "*.env*"
-    effect: deny
-  - action: read
-    resource: "*.env.example"
     effect: allow
 ---
 

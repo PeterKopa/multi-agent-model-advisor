@@ -2,42 +2,42 @@
 description: Implement agreed changes, write appropriate tests and address findings within a bounded scope.
 mode: subagent
 permissions:
-  # Deny by default. Product-code writes are scoped to cmd/ and internal/;
-  # only test/build commands are allowed through the shell.
-  - action: "*"
-    resource: "*"
-    effect: deny
-  - action: read
-    resource: "*"
+  # Deny-by-default and the shared read baseline live in the project
+  # `opencode.json`; config rules precede these role rules. Product-code
+  # writes are scoped to cmd/ and internal/; repo-content maintenance
+  # paths are operator-gated (ask).
+  - action: edit
+    resource: ".opencode/*"
+    effect: ask
+  - action: edit
+    resource: "README.md"
     effect: allow
-  - action: glob
-    resource: "*"
-    effect: allow
-  - action: grep
-    resource: "*"
-    effect: allow
-  - action: webfetch
-    resource: "*"
-    effect: allow
-  # Read-only Git inspection for every role (pure read operations),
-  # including the RTK-rewritten forms.
-  - action: shell
-    resource: "git status *"
-    effect: allow
-  - action: shell
-    resource: "git log *"
-    effect: allow
-  - action: shell
-    resource: "rtk git status *"
-    effect: allow
-  - action: shell
-    resource: "rtk git log *"
-    effect: allow
+  - action: edit
+    resource: "AGENTS.md"
+    effect: ask
+  - action: edit
+    resource: "opencode.json"
+    effect: ask
   - action: edit
     resource: "cmd/*"
     effect: allow
   - action: edit
     resource: "internal/*"
+    effect: allow
+  - action: edit
+    resource: "docs/*"
+    effect: allow
+  - action: edit
+    resource: ".github/workflows/*"
+    effect: allow
+  - action: edit
+    resource: ".gitignore"
+    effect: allow
+  - action: edit
+    resource: "go.mod"
+    effect: allow
+  - action: edit
+    resource: "LICENSE"
     effect: allow
   # Test/build commands; RTK rewrites go test/build/vet to `rtk go …`
   # (gofmt is not rewritten), so the mirrored forms accompany the
@@ -74,12 +74,6 @@ permissions:
     effect: allow
   - action: skill
     resource: receiving-code-review
-    effect: allow
-  - action: read
-    resource: "*.env*"
-    effect: deny
-  - action: read
-    resource: "*.env.example"
     effect: allow
 ---
 
