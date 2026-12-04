@@ -6,9 +6,9 @@ description: "You MUST use this before any creative work - creating features, bu
 > **Project adaptation — native OpenCode V2, no plugin.** Adapted from
 > Superpowers `v7.0.2` skill `brainstorming` (immutable commit
 > `22f0b463e7a5e579904dd6211a520321035526f7`, MIT — see
-> [THIRD-PARTY-NOTICE.md](../../../docs/workflow-v2/THIRD-PARTY-NOTICE.md)).
+> [THIRD-PARTY-NOTICE.md](../../../THIRD-PARTY-NOTICE.md)).
 > The upstream body below is preserved with only the mechanical and governance
-> edits recorded in [ADAPTATIONS.md](../../../docs/workflow-v2/ADAPTATIONS.md).
+> edits recorded in [ADAPTATIONS.md](../../../ADAPTATIONS.md).
 > Project rules that override any remaining upstream wording:
 >
 > - Load skills by plain ID with the `skill` tool (`@<id>`), never `superpowers:*`.
@@ -270,10 +270,10 @@ For a small change, the short design covers the same points in a line
 or two each and goes straight to your human partner, without the
 builder check.
 
-**Where it goes:** in a software repo,
-`docs/workflow-v2/specs/YYYY-MM-DD-<topic>-design.md`, committed.
-Otherwise, pick a sensible place and say where. Your human partner's
-preferences override both.
+**Where it goes:** in a software repo, scratch under
+`tmp/YYYY-MM-DD-<topic>-design.md` (git-ignored; the authoritative version
+lives in the GitHub issue). Otherwise, pick a sensible place and say where.
+Your human partner's preferences override both.
 
 **Builder check** (for a project): dispatch a fresh subagent with
 `builder-check-prompt.md` in this directory. When you tell your human

@@ -9,15 +9,15 @@ small, cohesive and verifiable.
   discovery delegates to the built-in read-only `explore` agent.
 - Ten adapted Superpowers skills: `.opencode/skills/<name>/SKILL.md` (MIT, no
   plugin). Load by plain ID (`@<id>`), never a `superpowers:*` namespace.
-- Workflow, evaluation, evidence and pilot runbook: `docs/workflow-v2/README.md`.
-- Adaptation log and licence: `docs/workflow-v2/ADAPTATIONS.md`,
-  `docs/workflow-v2/THIRD-PARTY-NOTICE.md`.
+- Workflow, evaluation, evidence and pilot runbook: `WORKFLOW.md`.
+- Adaptation log and licence: `ADAPTATIONS.md`,
+  `THIRD-PARTY-NOTICE.md`.
 
 Use roles as needed, not as a mandatory sequence. One Orchestrator is
 accountable per issue; the independent Reviewer, independent Tester and human
 final review are never skipped.
 
-## Shared rules (full text in docs/workflow-v2/README.md)
+## Shared rules (full text in WORKFLOW.md)
 
 - The GitHub issue and its approved comments are the authoritative requirements.
   Accepted ADRs on the default branch are authoritative; ADRs in open PRs are

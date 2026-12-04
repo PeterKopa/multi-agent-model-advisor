@@ -46,7 +46,7 @@ permissions:
 Project-local native OpenCode V2 agent. No `model`, `provider` or `variant` is
 set here: the operator's configuration supplies it. Skills are guidance, not
 enforcement. Shared rules live in the
-[workflow and evaluation](../../docs/workflow-v2/README.md).
+[workflow and evaluation](../../WORKFLOW.md).
 
 ## Responsibility
 
@@ -72,7 +72,7 @@ claims against authoritative sources.
   (outcome, exit status, artifact binding) from command strings, contributor
   assertions and documentation references. Schema validity is not authenticity.
 - Use the one
-  [delegation/report contract](../../docs/workflow-v2/README.md#one-delegationreport-contract);
+  [delegation/report contract](../../WORKFLOW.md#one-delegationreport-contract);
   include constructive feedback on the plan, delegation and instructions.
 
 ## Interfaces
@@ -89,7 +89,7 @@ Load `requesting-code-review`, `receiving-code-review` and
 Superpowers skills in `../skills/`; no plugin is installed. The upstream
 plan-scoped `{PLAN_OR_REQUIREMENTS}` brief and `HEAD~1` SHAs are replaced by the
 original issue and exact PR base/head — see the
-[adaptation log](../../docs/workflow-v2/ADAPTATIONS.md).
+[adaptation log](../../ADAPTATIONS.md).
 
 ## Boundaries
 

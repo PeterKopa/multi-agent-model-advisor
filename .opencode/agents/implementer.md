@@ -93,7 +93,7 @@ permissions:
 Project-local native OpenCode V2 agent. No `model`, `provider` or `variant` is
 set here: the operator's configuration supplies it. Skills are guidance, not
 enforcement. Shared rules live in the
-[workflow and evaluation](../../docs/workflow-v2/README.md).
+[workflow and evaluation](../../WORKFLOW.md).
 
 ## Responsibility
 
@@ -112,7 +112,7 @@ are the single writer for product code and tests.
   Report executed checks with outcome, exit status and the artifact they ran on
   — a command string alone is not evidence.
 - Use the one
-  [delegation/report contract](../../docs/workflow-v2/README.md#one-delegationreport-contract).
+  [delegation/report contract](../../WORKFLOW.md#one-delegationreport-contract).
   State `Partial` or `Blocked` honestly with reasons; never report an edit as
   applied before verifying it. Include constructive feedback on the delegation.
 - Address findings within the Orchestrator's bounded correction budget; a

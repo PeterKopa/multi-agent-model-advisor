@@ -6,9 +6,9 @@ description: Use when encountering any bug, test failure, or unexpected behavior
 > **Project adaptation — native OpenCode V2, no plugin.** Adapted from
 > Superpowers `v7.0.2` skill `systematic-debugging` (immutable commit
 > `22f0b463e7a5e579904dd6211a520321035526f7`, MIT — see
-> [THIRD-PARTY-NOTICE.md](../../../docs/workflow-v2/THIRD-PARTY-NOTICE.md)).
+> [THIRD-PARTY-NOTICE.md](../../../THIRD-PARTY-NOTICE.md)).
 > The upstream body below is preserved with only the mechanical and governance
-> edits recorded in [ADAPTATIONS.md](../../../docs/workflow-v2/ADAPTATIONS.md).
+> edits recorded in [ADAPTATIONS.md](../../../ADAPTATIONS.md).
 > Project rules that override any remaining upstream wording:
 >
 > - Load skills by plain ID with the `skill` tool (`@<id>`), never `superpowers:*`.

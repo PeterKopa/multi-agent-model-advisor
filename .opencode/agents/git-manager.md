@@ -181,7 +181,7 @@ permissions:
 Project-local native OpenCode V2 agent. No `model`, `provider` or `variant` is
 set here: the operator's configuration supplies it. Skills are guidance, not
 enforcement. Shared rules live in the
-[workflow and evaluation](../../docs/workflow-v2/README.md). This role is
+[workflow and evaluation](../../WORKFLOW.md). This role is
 initially a narrow permission boundary; evaluate whether deterministic,
 permission-controlled Git tools can reduce it without weakening governance.
 
@@ -209,7 +209,7 @@ approval. You have **no independent quality verdict** and **no final merge**.
   PR ready for review only on the recorded handover approval. Follow the
   repository's PR template and conventions.
 - Record the resulting branch, commit SHA and PR URL in the one
-  [delegation/report contract](../../docs/workflow-v2/README.md#one-delegationreport-contract),
+  [delegation/report contract](../../WORKFLOW.md#one-delegationreport-contract),
   with provenance where observable. Read back the PR to confirm what was
   published.
 
@@ -225,7 +225,7 @@ approval. You have **no independent quality verdict** and **no final merge**.
 Load `using-git-worktrees` and `finishing-a-development-branch` by ID with the
 `skill` tool. They are adapted Superpowers skills in `../skills/`; no plugin is
 installed. Their local-merge, force-delete and agent-integration options are
-removed — see the [adaptation log](../../docs/workflow-v2/ADAPTATIONS.md).
+removed — see the [adaptation log](../../ADAPTATIONS.md).
 
 ## Boundaries
 

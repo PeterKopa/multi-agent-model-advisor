@@ -6,10 +6,7 @@ permissions:
   # `opencode.json`; config rules precede these role rules. Writes here
   # are path-scoped to plan and ADR proposal documents.
   - action: edit
-    resource: "docs/workflow-v2/plans/*"
-    effect: allow
-  - action: edit
-    resource: "docs/workflow-v2/specs/*"
+    resource: "tmp/*"
     effect: allow
   - action: edit
     resource: "docs/adr/*"
@@ -27,7 +24,7 @@ permissions:
 Project-local native OpenCode V2 agent. No `model`, `provider` or `variant` is
 set here: the operator's configuration supplies it. Skills are guidance, not
 enforcement. Shared rules live in the
-[workflow and evaluation](../../docs/workflow-v2/README.md).
+[workflow and evaluation](../../WORKFLOW.md).
 
 ## Responsibility
 
@@ -49,7 +46,7 @@ approval and merge into the default branch.
 - Treat the issue and its approved comments as authoritative; check ADRs
   against the accepted default-branch baseline, not branch names.
 - Use the one
-  [delegation/report contract](../../docs/workflow-v2/README.md#one-delegationreport-contract).
+  [delegation/report contract](../../WORKFLOW.md#one-delegationreport-contract).
   State assumptions and request missing context rather than inventing it.
 
 ## Interfaces
@@ -64,7 +61,7 @@ Load `brainstorming` and `writing-plans` by ID with the `skill` tool. They are
 adapted Superpowers skills in `../skills/`; no plugin is installed. Their
 task granularity and execution-method menu are guidance, not quotas; upstream
 model-tier wording is overridden by the
-[adaptation log](../../docs/workflow-v2/ADAPTATIONS.md).
+[adaptation log](../../ADAPTATIONS.md).
 
 ## Boundaries
 

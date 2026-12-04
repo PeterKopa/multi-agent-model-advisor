@@ -28,7 +28,7 @@
   mirroring the config's hygiene); operator-controlled models with **no
   `model` in any project file**.
 - Lean evaluation, evidence and a pilot runbook here; [ADAPTATIONS.md](ADAPTATIONS.md),
-  [THIRD-PARTY-NOTICE.md](THIRD-PARTY-NOTICE.md) and a short [AGENTS.md](../../AGENTS.md).
+  [THIRD-PARTY-NOTICE.md](THIRD-PARTY-NOTICE.md) and a short [AGENTS.md](AGENTS.md).
 
 Verified against installed `opencode v2.4.1` (2026-12-01; evidence re-captured
 2026-12-03 after the explorer→`explore` switch, the `mode: subagent` change and
@@ -60,7 +60,7 @@ the other built-ins) to the shared baseline.
 | Agent | Mode | Write scope | Key skills |
 | --- | --- | --- | --- |
 | `orchestrator` | primary | none (delegates) | `dispatching-parallel-agents`, `requesting-code-review`, `receiving-code-review` |
-| `planner` | subagent | `docs/workflow-v2/{plans,specs}/*`, `docs/adr/*` | `brainstorming`, `writing-plans` |
+| `planner` | subagent | `tmp/*`, `docs/adr/*` | `brainstorming`, `writing-plans` |
 | `reviewer` | subagent | none (read-only) | `requesting-code-review`, `receiving-code-review`, `verification-before-completion` |
 | `implementer` | subagent | broad `edit *` allow (normal review/PR governs it; covers product code in `cmd/` and `internal/`); `ask`: `AGENTS.md`, `opencode.json*`, `.opencode/*`; `deny`: `*.env*` (except `*.env.example`) and in-worktree credential patterns (`.ssh/*`, `.gnupg/*`, `.aws/*`, `.kube/*`, `.config/gh/*`, `.docker/config.json`, `*kubeconfig*`) | `test-driven-development`, `systematic-debugging`, `verification-before-completion`, `receiving-code-review` |
 | `tester` | subagent | none (read-only); `opencode debug *` verification command is `ask`-gated | `verification-before-completion` |
@@ -132,7 +132,7 @@ observed Dec-4 events:
 | `read` · `~/.ssh/config` | deny | deny | deny | deny | deny | deny |
 | `read` · `~/artifact.txt` (home, non-credential) | ask | ask | ask | ask | ask | **allow** |
 | `edit` · arbitrary repo path (e.g. `internal/x.go`, `README.md`, `LICENSE`) | deny | deny | deny | **allow** | deny | deny |
-| `edit` · `docs/workflow-v2/plans/x.md` | deny | **allow** | deny | **allow** | deny | deny |
+| `edit` · `tmp/x.md` | deny | **allow** | deny | **allow** | deny | deny |
 | `edit` · `*.env*` (e.g. `.env.local`) | deny | deny | deny | deny | deny | deny |
 | `edit` · `*.env.example` | deny | deny | deny | **allow** | deny | deny |
 | `edit` · `~/.ssh/config` | deny | deny | deny | deny | deny | deny |
@@ -288,10 +288,9 @@ finding, stop earlier on no progress, exhaustion is not a pass); escalate unreso
 decisions, conflicts and blockers to the human with evidence and options. The
 upstream “rulings, not stalls” autonomy was dropped (see [ADAPTATIONS.md](ADAPTATIONS.md)).
 
-**Plan convention (owner decision, 2026-12-04):** plan files under
-`docs/workflow-v2/plans/` are temporary local scratch; the authoritative plan
-version lives in the GitHub issue. Those files are git-ignored by owner
-convention and are not repository artifacts.
+**Plan convention (owner decision, 2026-12-04):** plans and scratch live in
+`tmp/`, which is fully ignored via the root `.gitignore`; the authoritative plan
+version lives in the GitHub issue. Those files are not repository artifacts.
 
 ## Reuse / Adapt / Build / Drop (AC-01)
 
@@ -434,7 +433,7 @@ Distinct, non-circular stages — a PR must be publishable **before** its CI and
 review can occur:
 
 - **`pr_ready`** — versioned plan (authoritative version in the GitHub issue;
-  `plans/` files are temporary scratch per the plan convention); independent
+  `tmp/` files are temporary scratch per the plan convention); independent
   plan review; implementation; independent requirements/code review **against
   the original issue**; independent pre-PR test verification; coverage
   reconciliation; no blocking findings; human handover approval recorded. Git

@@ -6,9 +6,9 @@ description: Use when you have a spec or requirements for a multi-step task, bef
 > **Project adaptation — native OpenCode V2, no plugin.** Adapted from
 > Superpowers `v7.0.2` skill `writing-plans` (immutable commit
 > `22f0b463e7a5e579904dd6211a520321035526f7`, MIT — see
-> [THIRD-PARTY-NOTICE.md](../../../docs/workflow-v2/THIRD-PARTY-NOTICE.md)).
+> [THIRD-PARTY-NOTICE.md](../../../THIRD-PARTY-NOTICE.md)).
 > The upstream body below is preserved with only the mechanical and governance
-> edits recorded in [ADAPTATIONS.md](../../../docs/workflow-v2/ADAPTATIONS.md).
+> edits recorded in [ADAPTATIONS.md](../../../ADAPTATIONS.md).
 > Project rules that override any remaining upstream wording:
 >
 > - Load skills by plain ID with the `skill` tool (`@<id>`), never `superpowers:*`.
@@ -41,7 +41,7 @@ Write implementation plans for an engineer who has not seen this codebase or thi
 
 **Context:** If working in an isolated worktree, it should have been created via the `using-git-worktrees` skill at execution time.
 
-**Save plans to:** `docs/workflow-v2/plans/YYYY-MM-DD-<feature-name>.md`
+**Save plans to:** `tmp/YYYY-MM-DD-<feature-name>.md`
 - (User preferences for plan location override this default)
 
 ## Scope Check
@@ -84,7 +84,7 @@ independently testable deliverable.
 ```markdown
 # [Feature Name] Implementation Plan
 
-> **For agentic workers:** Execution is delegated by the Orchestrator using the project's one delegation/report contract (see `docs/workflow-v2/README.md`); no external sub-skill is implied. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** Execution is delegated by the Orchestrator using the project's one delegation/report contract (see `WORKFLOW.md`); no external sub-skill is implied. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** [One sentence describing what this builds]
 
@@ -214,7 +214,7 @@ them to review the plan and choose an execution method before implementation.
 
 **When no execution method has already been supplied:**
 
-**"Plan complete and saved to `docs/workflow-v2/plans/<filename>.md`. Please review the plan. Which execution approach would you prefer?**
+**"Plan complete and saved to `tmp/<filename>.md`. Please review the plan. Which execution approach would you prefer?**
 
 - **Delegated** - The Orchestrator dispatches each task to a fresh, task-specific agent context; an independent Reviewer and Tester check the result before the next task starts. Required independent checks are never skipped.
 - **Direct** - One agent implements the tasks in this session, followed by independent review and testing. Model, provider and variant stay under operator control; no model tier is chosen here.
@@ -223,7 +223,7 @@ them to review the plan and choose an execution method before implementation.
 
 **When an execution method has already been supplied:**
 
-**"Plan complete and saved to `docs/workflow-v2/plans/<filename>.md`. Please review the plan. Does it capture what you want?"**
+**"Plan complete and saved to `tmp/<filename>.md`. Please review the plan. Does it capture what you want?"**
 
 **Either way:** the Orchestrator delegates with fresh, task-specific
 context per the shared contract; the independent Reviewer and Tester checks

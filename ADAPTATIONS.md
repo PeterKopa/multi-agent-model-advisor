@@ -11,7 +11,7 @@
   skills were selected; **ten were installed**, one was dropped.
 - **No plugin.** All files use native V2 discovery at
   `.opencode/skills/<name>/SKILL.md`; verification on `opencode v2.4.1` is in
-  [README.md](README.md#verification-evidence-v241).
+  [WORKFLOW.md](WORKFLOW.md#verification-evidence-v241).
 
 ## Reuse / Adapt / Build / Drop (skills)
 
@@ -39,13 +39,13 @@ rewrite skills from scratch or replace them with shortened summaries merely for
 convenience”). Its generic `batching.md` / `cannot-verify.md` snippets are therefore
 not vendored. The fresh-context / single-writer / bounded-correction delegation
 method it embodied is instead a short shared instruction:
-[one delegation/report contract](README.md#one-delegationreport-contract).
+[one delegation/report contract](WORKFLOW.md#one-delegationreport-contract).
 
 ## Mechanical edits (all selected skills)
 
 - `superpowers:<id>` → `<id>` (plain native V2 skill IDs; load with `@<id>`,
   never a plugin namespace).
-- `docs/superpowers/{plans,specs}/` → `docs/workflow-v2/{plans,specs}/`.
+- `docs/superpowers/{plans,specs}/` → `tmp/`.
 - A uniform project-adaptation header on every `SKILL.md` (license/attribution
   pointer + the project rules that override any remaining upstream wording).
 - `test-driven-development/writing-good-tests.md`: `(superpowers:writing-skills)` →
@@ -55,7 +55,7 @@ method it embodied is instead a short shared instruction:
 
 | Skill | Edit |
 | --- | --- |
-| `brainstorming` | Remap `writing-plans` references and the design-doc path to `docs/workflow-v2/specs/`. Keep the `<HARD-GATE>` (human approval before building). Remove the Visual Companion section; replace with a “not included in this adaptation” note. |
+| `brainstorming` | Remap `writing-plans` references and the design-doc path to `tmp/`. Keep the `<HARD-GATE>` (human approval before building). Remove the Visual Companion section; replace with a “not included in this adaptation” note. |
 | `writing-plans` | Remove the required external sub-skill (`subagent-driven-development` / `executing-plans`); replace execution-method menu with **Delegated** / **Direct** and strip model-tier language; keep the human plan-review gate. |
 | `requesting-code-review` + `code-reviewer.md` | Replace `HEAD~1` and contributor-supplied SHAs with the **exact PR `base.sha` / `head.sha` from trusted GitHub PR context**. Replace `{PLAN_OR_REQUIREMENTS}` with the **original issue and its approved acceptance criteria** as the reviewer's authority. Dispatch the project-local `reviewer` agent instead of `general-purpose`. Change “before merge to main” → “before PR handover (final merge is human-only)”. |
 | `using-git-worktrees` | Adaptation header states native V2 tools (`opencode.worktree_create` / `worktree_list` / `worktree_remove`) and that upstream `EnterWorktree` / `WorktreeCreate` / `/worktree` host-CLI wording is to be ignored. The human consent gate is retained. |
@@ -79,7 +79,7 @@ method it embodied is instead a short shared instruction:
   content … adapting only what is necessary” (AC-02).
 - The read-only MCP allowlists use action wildcards (`github-com_get_*`,
   `github-com_list_*`, `github-com_search_*`) that assume the GitHub MCP tool naming
-  convention; see [governance and evidence](README.md#governance-permissions-and-privacy).
+  convention; see [governance and evidence](WORKFLOW.md#governance-permissions-and-privacy).
 - Skills are guidance, not enforced security boundaries. Discovery and the merged
   permission rules were verified; skill **practical use** during an end-to-end pilot
   was not (AC-06 incomplete).

@@ -3,3 +3,6 @@
 
 # IDE configuration.
 .idea/
+
+# Local plans and scratch (fully ignored; authoritative plan lives in the issue).
+tmp/

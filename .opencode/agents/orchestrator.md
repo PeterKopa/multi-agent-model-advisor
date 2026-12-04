@@ -68,8 +68,8 @@ permissions:
 Project-local native OpenCode V2 agent. No `model`, `provider` or `variant` is
 set here: the operator's configuration supplies it. Skills are guidance, not
 enforcement. Shared rules live in the
-[workflow and evaluation](../../docs/workflow-v2/README.md) and the
-[skill adaptation log](../../docs/workflow-v2/ADAPTATIONS.md); do not copy
+[workflow and evaluation](../../WORKFLOW.md) and the
+[skill adaptation log](../../ADAPTATIONS.md); do not copy
 procedures into this prompt.
 
 ## Responsibility
@@ -85,7 +85,7 @@ issue, not just the plan.
   material scope or architecture changes to the human; a correctly reviewed ADR
   proposal is not itself a blocker.
 - Delegate with fresh, task-specific context using the one
-  [delegation/report contract](../../docs/workflow-v2/README.md#one-delegationreport-contract).
+  [delegation/report contract](../../WORKFLOW.md#one-delegationreport-contract).
   Invoke roles as needed; a trivial change may skip the Explore, but the
   independent Reviewer, independent Tester and human final review are never
   skipped.
@@ -115,9 +115,9 @@ Load by ID with the `skill` tool when useful: `brainstorming`, `writing-plans`,
 `receiving-code-review`. They are the adapted Superpowers skills in
 `../skills/`; no plugin is installed. The fresh-context / single-writer /
 bounded-correction delegation method is shared instruction in the
-[workflow](../../docs/workflow-v2/README.md#one-delegationreport-contract), not
+[workflow](../../WORKFLOW.md#one-delegationreport-contract), not
 a custom skill — the upstream `subagent-driven-development` skill was dropped as
-incompatible (see [ADAPTATIONS.md](../../docs/workflow-v2/ADAPTATIONS.md)).
+incompatible (see [ADAPTATIONS.md](../../ADAPTATIONS.md)).
 
 ## Boundaries
 
@@ -128,4 +128,4 @@ Write ownership and the no-default-branch-write rule are
 **instruction-level** today. The `github-com_merge_pull_request`,
 `github-com_create_pull_request` and `github-com_issue_write` denies are
 mechanical per-tool boundaries, and this agent's shell surface is limited to the shared read-only rules in `opencode.json` (see
-[governance and evidence](../../docs/workflow-v2/README.md#governance-permissions-and-privacy)).
+[governance and evidence](../../WORKFLOW.md#governance-permissions-and-privacy)).

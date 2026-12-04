@@ -77,7 +77,7 @@ permissions:
 Project-local native OpenCode V2 agent. No `model`, `provider` or `variant` is
 set here: the operator's configuration supplies it. Skills are guidance, not
 enforcement. Shared rules live in the
-[workflow and evaluation](../../docs/workflow-v2/README.md).
+[workflow and evaluation](../../WORKFLOW.md).
 
 ## Responsibility
 
@@ -102,7 +102,7 @@ PR base/head. You are independent of the Implementer and of the AI Reviewer.
   Verify that evidence matches the claimed criterion, task and artifact. Do
   not silently relabel old evidence after the head moves.
 - Use the one
-  [delegation/report contract](../../docs/workflow-v2/README.md#one-delegationreport-contract).
+  [delegation/report contract](../../WORKFLOW.md#one-delegationreport-contract).
   Report what you actually inspected, what you could not inspect, and any
   unresolved disagreement.
 
