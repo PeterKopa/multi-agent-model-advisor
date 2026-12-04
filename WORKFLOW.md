@@ -123,7 +123,10 @@ persist a durable allow for all of `~/*`. MCP permissions remain **per-tool**
 Representative **effective** permissions — a **static derivation** from the
 merged rule list in `opencode debug agents` (last-match evaluation; see
 [verification evidence](#verification-evidence-v241)), not a set of freshly
-observed Dec-4 events:
+observed Dec-4 events. The planner `edit tmp/*` row (new in `a381de3`) is a
+static derivation from the committed configuration only: `PERM-VER-C2`'s
+captured merged-rule list predates the restructure and remains bound to the
+`e40e6ba` artifact.
 
 | Check | orch | plan | rev | impl | test | git |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -419,10 +422,12 @@ left **untouched** pending an explicit owner decision (AC-01 / AC-07).
   effective table is a **static derivation** from the merged rule list using the
   documented last-match-wins semantics. The 2026-12-04 `PERM-VER-C2` round
   completed full merged-rule verification (all 14 agents), the probes with exact
-  denial types and the go test/build smoke checks on the bound artifact, but it
-  did not establish approval observability: saved approvals may satisfy `ask`
-  silently, and fresh-scratch verification is a named deferred follow-up. No
-  Dec-4 approval event is claimed (approvals are attributed only to
+  denial types and the go test/build smoke checks on the bound artifact; that
+  runtime capture is bound to its pre-restructure (`e40e6ba`) artifact, and the
+  restructure's new planner `edit tmp/*` rule is static-derived until fresh
+  evidence. It did not establish approval observability: saved approvals may
+  satisfy `ask` silently, and fresh-scratch verification is a named deferred
+  follow-up. No Dec-4 approval event is claimed (approvals are attributed only to
   `PERM-MIG-C1`); the static-versus-observed distinction is deliberate (AC-04).
 - **Privacy:** no model/provider/credential values in the repo; no personal config
   edits; no silent fallback or unauthorized override on model unavailability.

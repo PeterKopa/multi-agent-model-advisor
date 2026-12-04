@@ -41,7 +41,10 @@ Write implementation plans for an engineer who has not seen this codebase or thi
 
 **Context:** If working in an isolated worktree, it should have been created via the `using-git-worktrees` skill at execution time.
 
-**Save plans to:** `tmp/YYYY-MM-DD-<feature-name>.md`
+**Save plans to:** `tmp/YYYY-MM-DD-<feature-name>.md` — local scratch (git-ignored).
+- The authoritative versioned plan lives in the GitHub issue per the plan
+  convention (see `WORKFLOW.md`); hand reviewers and delegations the issue
+  version, not only this local path.
 - (User preferences for plan location override this default)
 
 ## Scope Check
@@ -214,7 +217,7 @@ them to review the plan and choose an execution method before implementation.
 
 **When no execution method has already been supplied:**
 
-**"Plan complete and saved to `tmp/<filename>.md`. Please review the plan. Which execution approach would you prefer?**
+**"Plan complete and saved to `tmp/<filename>.md` (local scratch; authoritative version in the GitHub issue). Please review the plan. Which execution approach would you prefer?**
 
 - **Delegated** - The Orchestrator dispatches each task to a fresh, task-specific agent context; an independent Reviewer and Tester check the result before the next task starts. Required independent checks are never skipped.
 - **Direct** - One agent implements the tasks in this session, followed by independent review and testing. Model, provider and variant stay under operator control; no model tier is chosen here.
@@ -223,7 +226,7 @@ them to review the plan and choose an execution method before implementation.
 
 **When an execution method has already been supplied:**
 
-**"Plan complete and saved to `tmp/<filename>.md`. Please review the plan. Does it capture what you want?"**
+**"Plan complete and saved to `tmp/<filename>.md` (local scratch; authoritative version in the GitHub issue). Please review the plan. Does it capture what you want?"**
 
 **Either way:** the Orchestrator delegates with fresh, task-specific
 context per the shared contract; the independent Reviewer and Tester checks
